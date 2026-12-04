@@ -65,6 +65,7 @@ export const COLLECTIONS: CollectionItem[] = [
 
 export const CATEGORIES = [
   "All",
+  "Men's Tracksuit",
   "Traditional Menswear",
   "Formal Wear",
   "Modern Classics",
@@ -74,6 +75,51 @@ export const CATEGORIES = [
 ];
 
 export const PRODUCTS: Product[] = [
+  {
+    id: "spog-ts01",
+    sku: "SPOG-TS-01",
+    name: "SPOGMAI Signature Men's Tracksuit",
+    subtitle: "Two-piece hooded pullover & matching cuffed jogger set",
+    price: 3500,
+    category: "Men's Tracksuit",
+    collection: "Premium Casualwear",
+    description:
+      "Elevated off-duty presence crafted for everyday comfort and modern versatility. This coordinated two-piece men's tracksuit pairs a relaxed-fit drawstring hoodie—complete with a front kangaroo pocket and ribbed cuffs—with matching elastic-waist joggers finished with tapered ankle cuffs.",
+    details: [
+      "Complete two-piece set: pullover hoodie and matching cuffed joggers",
+      "Drawstring hood with structured double-layer neckline",
+      "Spacious front kangaroo pocket with clean tonal stitching",
+      "Ribbed sleeve cuffs and waist hem for a clean silhouette",
+      "Elasticated drawstring waistband and cuffed jogger ankles",
+    ],
+    fabric: "Soft-Finish Casualwear Knit",
+    careInstructions: [
+      "Machine wash cold gentle cycle inside-out",
+      "Do not bleach; dry flat or hang in shade",
+      "Warm steam or low iron on reverse if needed",
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [
+      { name: "Woodland Camo", hex: "#3d3f2b" },
+      { name: "Acid Charcoal", hex: "#5a5a5a" },
+      { name: "Sage Stone", hex: "#6f7061" },
+      { name: "Sandstone Ivory", hex: "#c7bfb3" },
+    ],
+    images: [
+      "/images/products/tracksuit-woodland-camo.jpg",
+      "/images/products/tracksuit-charcoal-wash.jpg",
+      "/images/products/tracksuit-sage-camo.jpg",
+      "/images/products/tracksuit-sandstone-camo.jpg",
+    ],
+    isNewArrival: true,
+    isBestSeller: true,
+    isFeatured: true,
+    inStock: true,
+    stockQuantity: 25,
+    rating: 5.0,
+    reviewsCount: 14,
+    createdAt: "2026-12-04T00:00:00.000Z",
+  },
   {
     id: "spog-m01",
     sku: "SPOG-TM-01",

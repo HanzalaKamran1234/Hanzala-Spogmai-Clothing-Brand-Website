@@ -1,7 +1,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Scissors, ShieldCheck, Sparkles, Feather } from "lucide-react";
+import { ArrowRight, Scissors, Sparkles, Feather, MapPin, ArrowUpRight } from "lucide-react";
+import { BRAND_INFO } from "@/lib/constants/store";
 
 export default function AboutPage() {
   return (
@@ -111,10 +112,34 @@ export default function AboutPage() {
             <p className="text-sm text-neutral-300 leading-relaxed font-light">
               We provide ethical compensation, career dignity, and healthcare to our artisan guild, honoring their generational skill while bringing bespoke luxury to patrons across Pakistan and the globe.
             </p>
+            <div className="p-5 bg-[#111111] border border-white/15 space-y-1.5">
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-neutral-400 font-mono">
+                <MapPin className="w-3.5 h-3.5 text-white" />
+                <span>Flagship Boutique</span>
+              </div>
+              <div className="text-xs font-semibold text-white tracking-wider">
+                {BRAND_INFO.address.mall}
+              </div>
+              <div className="text-xs text-neutral-300">
+                {BRAND_INFO.address.street} • {BRAND_INFO.address.landmark}
+              </div>
+              <div className="text-xs text-neutral-400 flex items-center justify-between pt-1">
+                <span>{BRAND_INFO.address.unit}</span>
+                <a
+                  href={BRAND_INFO.address.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:underline inline-flex items-center gap-1 text-[11px] uppercase tracking-wider"
+                >
+                  <span>Directions</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
             <div className="pt-2">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-neutral-200 transition-all"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black font-semibold text-xs uppercase tracking-widest hover:bg-neutral-200 transition-all"
               >
                 <span>View The Creations</span>
                 <ArrowRight className="w-4 h-4" />

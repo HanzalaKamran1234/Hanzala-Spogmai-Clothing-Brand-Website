@@ -92,7 +92,7 @@ export class WhatsAppNotificationService {
       `Dear *${customerName}*,\n` +
       `Your SPOGMAI menswear order *#${orderNumber}* was marked as delivered.\n\n` +
       `How does the silhouette drape? We would be deeply honored if you could leave a short review on our store:\n` +
-      `https://spogmai.com/track?order=${orderNumber}\n\n` +
+      `https://spogmai.store/track?order=${orderNumber}\n\n` +
       `As a token of appreciation, use code *PATRON15* on your next heirloom acquisition.`
     );
   }
@@ -106,7 +106,7 @@ export class WhatsAppNotificationService {
       `Salaam *${customerName || "Patron"}*,\n` +
       `We noticed you were admiring the *${productName}* in your shopping bag.\n\n` +
       `Due to limited atelier batches, fabric inventory is strictly reserved. To complete your acquisition, use code *RECOVER5* for an exclusive 5% courtesy concession:\n` +
-      `https://spogmai.com/cart\n\n` +
+      `https://spogmai.store/cart\n\n` +
       `May we assist with sizing or bespoke tailoring measurements?`
     );
   }

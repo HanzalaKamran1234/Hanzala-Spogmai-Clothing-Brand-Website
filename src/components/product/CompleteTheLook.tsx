@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Plus, Check, Sparkles } from "lucide-react";
 import { Product } from "@/types";
 import { useCart } from "@/context/CartContext";
+import { formatPKR } from "@/utils/format";
 
 interface CompleteTheLookProps {
   currentProduct: Product;
@@ -76,7 +77,7 @@ export function CompleteTheLook({ currentProduct, allProducts }: CompleteTheLook
                   {item.name}
                 </Link>
                 <div className="text-xs text-white/90 font-medium mt-1">
-                  PKR {item.price.toLocaleString()}
+                  {formatPKR(item.price)}
                 </div>
 
                 <button

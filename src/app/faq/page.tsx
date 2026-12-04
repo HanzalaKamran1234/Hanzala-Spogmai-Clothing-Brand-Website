@@ -39,7 +39,7 @@ const FAQS: FAQItem[] = [
   {
     category: "Shipping",
     question: "Is shipping free?",
-    answer: "We offer complimentary express delivery on all orders valued above PKR 5,000 across Pakistan. For smaller orders below this threshold, a flat courier fee of PKR 450 is applied."
+    answer: "We offer complimentary express delivery on all orders valued above PKR 10,000 across Pakistan. For orders below this threshold, delivery is PKR 250 for major cities and PKR 350 nationwide."
   },
   {
     category: "Returns",

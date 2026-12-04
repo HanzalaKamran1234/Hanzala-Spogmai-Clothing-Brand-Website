@@ -5,7 +5,7 @@ export interface Product {
   sku: string;
   price: number; // in PKR
   originalPrice?: number;
-  category: "Traditional Menswear" | "Formal Wear" | "Premium Casualwear" | "Everyday Essentials" | "Modern Classics" | "Accessories";
+  category: "Men's Tracksuit" | "Traditional Menswear" | "Formal Wear" | "Premium Casualwear" | "Everyday Essentials" | "Modern Classics" | "Accessories";
   collection: "Everyday Essentials" | "Premium Casualwear" | "Formal Wear" | "Traditional Menswear" | "Modern Classics" | "New Arrivals";
   description: string;
   details: string[];

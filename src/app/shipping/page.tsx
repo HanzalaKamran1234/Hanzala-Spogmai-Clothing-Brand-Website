@@ -58,7 +58,7 @@ export default function ShippingPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-serif font-bold text-white">2. Free Shipping Threshold</h2>
             <p>
-              All orders exceeding PKR 5,000 enjoy complimentary express shipping across Pakistan. Orders below this amount incur a nominal flat standard shipping charge of PKR 450.
+              All orders exceeding PKR 10,000 enjoy complimentary express shipping across Pakistan. Orders below this amount incur a flat shipping fee of PKR 250 for major cities (Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Peshawar, Multan, Sialkot) and PKR 350 nationwide.
             </p>
           </section>
 

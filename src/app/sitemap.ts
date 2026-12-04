@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { PRODUCTS, COLLECTIONS } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://spogmai.com";
+  const baseUrl = "https://spogmai.store";
 
   const staticRoutes = [
     "",

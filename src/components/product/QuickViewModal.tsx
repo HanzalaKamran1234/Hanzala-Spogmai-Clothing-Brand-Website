@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
@@ -12,6 +12,12 @@ export function QuickViewModal() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    setSelectedImageIndex(0);
+    setSelectedSize(quickViewProduct?.sizes[0] || "");
+    setQuantity(1);
+  }, [quickViewProduct]);
 
   if (!quickViewProduct) return null;
 
@@ -33,11 +39,11 @@ export function QuickViewModal() {
       />
 
       {/* Modal Box */}
-      <div className="relative bg-[#0c0c0c] border border-white/15 rounded-3xl max-w-4xl w-full text-white overflow-hidden shadow-2xl z-10 my-8">
+      <div className="relative bg-[#0c0c0c] border border-white/15 max-w-4xl w-full text-white overflow-hidden shadow-2xl z-10 my-8">
         {/* Close Button */}
         <button
           onClick={() => setQuickViewProduct(null)}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/60 text-white/70 hover:text-white hover:bg-black transition-colors"
+          className="absolute top-4 right-4 z-20 p-2 bg-black/70 text-white/70 hover:text-white hover:bg-black transition-colors"
           aria-label="Close"
         >
           <X className="w-5 h-5" />
@@ -46,22 +52,22 @@ export function QuickViewModal() {
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Images Column */}
           <div className="p-6 flex flex-col gap-3 bg-black/40">
-            <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-neutral-900">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-900">
               <Image
                 src={product.images[selectedImageIndex] || product.images[0]}
                 alt={product.name}
                 fill
-                className="object-cover object-top"
+                className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
             {product.images.length > 1 && (
-              <div className="flex gap-2">
+              <div className="flex gap-2 overflow-x-auto">
                 {product.images.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setSelectedImageIndex(idx)}
-                    className={`relative w-16 h-20 rounded-lg overflow-hidden border transition-all ${
+                    className={`relative w-16 aspect-[4/5] flex-shrink-0 overflow-hidden border transition-all ${
                       selectedImageIndex === idx ? "border-white" : "border-white/20 opacity-60 hover:opacity-100"
                     }`}
                   >

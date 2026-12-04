@@ -12,7 +12,7 @@ import { Toast } from "@/components/ui/Toast";
 export const metadata: Metadata = {
   title: "SPOGMAI — WEAR THE LEGACY | Official Store",
   description: "Refined luxury menswear where timeless sophistication meets modern character. Pure raw silk prince coats, Irish linen kurtas, Italian wool suiting, and bespoke tailoring in Pakistan.",
-  keywords: "SPOGMAI, spogmai.store, men's clothing Pakistan, luxury menswear, bespoke prince coat, Pakistani mens fashion, raw silk kurta, Italian wool tuxedo, RJ Shopping Mall Gulshan-e-Johar, Karachi Pakistan",
+  keywords: "SPOGMAI, spogmai.store, men's clothing Pakistan, men's tracksuit Pakistan, luxury menswear, bespoke prince coat, Pakistani mens fashion, raw silk kurta, Italian wool tuxedo, RJ Shopping Mall, Gulistan e Johar, Main Rashid Minhas Road, Near Millennium Mall, Lower Ground Floor, Shop LG-81",
   openGraph: {
     title: "SPOGMAI — WEAR THE LEGACY",
     description: "Discover timeless style. Explore the collection. Handcrafted in Pakistan with pure natural silks, worsted wools, and generational tailoring.",
@@ -40,7 +40,7 @@ export default function RootLayout({
       </head>
       <body className="bg-[#080808] text-white min-h-screen flex flex-col antialiased selection:bg-white selection:text-black">
         <CartProvider>
-          <header className="fixed top-0 left-0 right-0 w-full z-50">
+          <header className="sticky top-0 left-0 right-0 w-full z-50">
             <AnnouncementBar />
             <Navbar />
           </header>

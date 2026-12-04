@@ -36,7 +36,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <Link href={`/product/${product.id}`} className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-900 block">
+      <Link href={`/product/${product.id}`} className="relative aspect-[4/5] w-full overflow-hidden bg-[#111111] block">
         {/* Primary Image */}
         <Image
           src={product.images[0]}

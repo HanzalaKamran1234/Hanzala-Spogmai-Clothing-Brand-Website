@@ -1,8 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { Ruler, ShieldCheck, ArrowRight } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 
 export const metadata = {
   title: "Sartorial Size Guide & Measuring Guide | SPOGMAI Men's Fashion",
@@ -12,9 +10,7 @@ export const metadata = {
 export default function SizeGuidePage() {
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
-      <Navbar />
-
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 text-xs uppercase tracking-widest text-white mb-4">
@@ -186,9 +182,7 @@ export default function SizeGuidePage() {
             </a>
           </div>
         </div>
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { MessageCircle, Mail, MapPin, Phone, Clock, ArrowRight, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { BRAND_INFO } from "@/lib/constants/store";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -57,6 +58,33 @@ export default function ContactPage() {
               >
                 <span>Chat on WhatsApp (+92 370 0349146)</span>
                 <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Flagship Physical Store Address */}
+            <div className="p-6 bg-[#111111] border border-white/15 space-y-4 text-xs text-neutral-300">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-white mt-0.5 flex-shrink-0" />
+                <div className="space-y-1">
+                  <p className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                    Flagship Physical Boutique
+                  </p>
+                  <p className="text-white font-semibold tracking-wide">
+                    {BRAND_INFO.address.mall}
+                  </p>
+                  <p className="text-neutral-300">{BRAND_INFO.address.street}</p>
+                  <p className="text-neutral-400">{BRAND_INFO.address.landmark}</p>
+                  <p className="text-neutral-300">{BRAND_INFO.address.unit}</p>
+                </div>
+              </div>
+              <a
+                href={BRAND_INFO.address.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 border border-white/25 text-white hover:bg-white hover:text-black font-semibold text-[11px] uppercase tracking-[0.2em] transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Open in Google Maps</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
 

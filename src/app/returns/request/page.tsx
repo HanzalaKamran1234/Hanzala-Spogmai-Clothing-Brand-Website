@@ -3,8 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, RefreshCw, CheckCircle2, ShieldCheck, MessageCircle, AlertCircle } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 
 export default function ReturnRequestPage() {
   const [step, setStep] = useState<1 | 2>(1);
@@ -90,9 +88,7 @@ export default function ReturnRequestPage() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
-      <Navbar />
-
-      <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-24">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
         <Link
           href="/returns"
           className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 hover:text-white mb-8 transition-colors"
@@ -395,9 +391,7 @@ export default function ReturnRequestPage() {
             </div>
           </div>
         )}
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 }

@@ -35,7 +35,7 @@ function ShopContent() {
   const [gridCols, setGridCols] = useState<3 | 4>(3);
 
   // Available Sizes
-  const sizes = ["All", "XS", "S", "M", "L", "XL", "Custom"];
+  const sizes = ["All", "S", "M", "L", "XL", "XXL", "Custom"];
 
   // Filter logic
   const filteredProducts = useMemo(() => {
@@ -111,7 +111,7 @@ function ShopContent() {
             {showOnlyWishlist ? "Saved In Wishlist" : selectedCategory !== "All" ? selectedCategory : "All Menswear"}
           </h1>
           <p className="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto">
-            Discover bespoke prince coats, luxury linen kurta sets, and Italian wool suiting tailored for the modern gentleman.
+            Discover men&apos;s tracksuits, bespoke prince coats, luxury linen kurta sets, and Italian wool suiting tailored for the modern gentleman.
           </p>
         </div>
       </div>

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
     const { order } = db.createOrder({
       customerName: body.customerName.trim(),
-      customerEmail: body.customerEmail ? body.customerEmail.trim() : "customer@spogmai.com",
+      customerEmail: body.customerEmail ? body.customerEmail.trim() : "contact@spogmai.store",
       customerPhone: body.customerPhone.trim(),
       shippingAddress: body.shippingAddress.trim(),
       city: body.city,

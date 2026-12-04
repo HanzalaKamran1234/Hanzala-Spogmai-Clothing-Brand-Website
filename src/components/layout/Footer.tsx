@@ -3,13 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Phone, MapPin, Globe, Mail } from "lucide-react";
+import { BRAND_INFO } from "@/lib/constants/store";
 
 export function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  const googleMapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=RJ+Shopping+Mall+Gulshan-e-Johar+Shop+LG-81+Karachi+Pakistan";
+  const googleMapsUrl = BRAND_INFO.address.googleMapsUrl;
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,13 +45,13 @@ export function Footer() {
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-white pt-1 transition-colors group"
+              className="inline-flex items-start gap-2 text-xs text-neutral-300 hover:text-white pt-1 transition-colors group"
             >
-              <MapPin className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white flex-shrink-0 transition-colors" />
-              <span className="underline underline-offset-4">
-                RJ Shopping Mall, Gulshan-e-Johar, Shop LG-81, Karachi, Pakistan.
+              <MapPin className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white flex-shrink-0 mt-0.5 transition-colors" />
+              <span className="underline underline-offset-4 leading-relaxed">
+                {BRAND_INFO.address.full}
               </span>
-              <ArrowUpRight className="w-3 h-3 text-neutral-500 group-hover:text-white transition-colors" />
+              <ArrowUpRight className="w-3 h-3 text-neutral-500 group-hover:text-white flex-shrink-0 mt-0.5 transition-colors" />
             </a>
           </div>
 
@@ -100,6 +100,11 @@ export function Footer() {
               Collections
             </h5>
             <ul className="space-y-2.5 text-neutral-400">
+              <li>
+                <Link href="/product/spog-ts01" className="text-white hover:text-neutral-300 transition-colors">
+                  Men&apos;s Tracksuit (PKR 3,500)
+                </Link>
+              </li>
               <li>
                 <Link href="/collections/traditional-menswear" className="hover:text-white transition-colors">
                   Traditional Menswear
@@ -213,10 +218,14 @@ export function Footer() {
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors block"
+                  className="hover:text-white transition-colors block space-y-0.5 leading-relaxed"
                 >
-                  <span className="text-white block font-medium">RJ Shopping Mall</span>
-                  <span className="text-neutral-400">Gulshan-e-Johar, Shop LG-81, Karachi, Pakistan.</span>
+                  <span className="text-white block font-semibold tracking-wider text-[11px]">
+                    {BRAND_INFO.address.mall}
+                  </span>
+                  <span className="text-neutral-300 block">{BRAND_INFO.address.street}</span>
+                  <span className="text-neutral-400 block">{BRAND_INFO.address.landmark}</span>
+                  <span className="text-neutral-300 block">{BRAND_INFO.address.unit}</span>
                 </a>
               </li>
               <li>
@@ -312,18 +321,18 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
-          <p>
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-neutral-500">
+          <p className="leading-relaxed">
             © {new Date().getFullYear()} SPOGMAI. STORE:{" "}
             <a
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-neutral-400 hover:text-white underline underline-offset-2 transition-colors"
+              className="text-neutral-400 hover:text-white underline underline-offset-2 transition-colors uppercase"
             >
-              RJ SHOPPING MALL, GULSHAN-E-JOHAR, SHOP LG-81, KARACHI, PAKISTAN.
+              {BRAND_INFO.address.full}
             </a>{" "}
-            ALL RIGHTS RESERVED.
+            — ALL RIGHTS RESERVED.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-neutral-400">

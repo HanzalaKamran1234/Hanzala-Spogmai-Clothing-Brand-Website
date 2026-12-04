@@ -4,10 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Heart, ShoppingBag, Trash2, Share2, Check, ArrowRight } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/context/CartContext";
 import { PRODUCTS } from "@/data/products";
+import { formatPKR } from "@/utils/format";
 
 export default function WishlistPage() {
   const { wishlist, toggleWishlist, addToCart } = useCart();
@@ -36,9 +35,7 @@ export default function WishlistPage() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
-      <Navbar />
-
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-white/10 mb-10">
           <div>
@@ -95,7 +92,7 @@ export default function WishlistPage() {
                 key={item.id}
                 className="group bg-neutral-900/40 border border-white/10 overflow-hidden hover:border-white/20 transition-all flex flex-col"
               >
-                <div className="relative aspect-[3/4] bg-neutral-900 overflow-hidden">
+                <div className="relative aspect-[4/5] bg-neutral-900 overflow-hidden">
                   <Image
                     src={item.images[0] || ""}
                     alt={item.name}
@@ -135,7 +132,7 @@ export default function WishlistPage() {
                       {item.name}
                     </Link>
                     <div className="text-sm font-mono text-white/90 mt-2">
-                      PKR {item.price.toLocaleString()}
+                      {formatPKR(item.price)}
                     </div>
                   </div>
 
@@ -158,9 +155,7 @@ export default function WishlistPage() {
             ))}
           </div>
         )}
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 }

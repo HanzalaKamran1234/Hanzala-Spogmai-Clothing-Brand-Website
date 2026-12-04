@@ -114,7 +114,7 @@ export default function CartPage() {
     try {
       const orderPayload = {
         customerName: fullName.trim(),
-        customerEmail: email ? email.trim() : "customer@spogmai.com",
+        customerEmail: email ? email.trim() : "contact@spogmai.store",
         customerPhone: phone.trim(),
         shippingAddress: address.trim(),
         city,
@@ -518,19 +518,19 @@ export default function CartPage() {
                             onChange={(e) => setCity(e.target.value)}
                             className="w-full bg-[#111] border border-white/15 px-3 py-2.5 text-xs text-white focus:outline-none cursor-pointer"
                           >
-                            <option value="Karachi">Karachi (Rs 250)</option>
-                            <option value="Lahore">Lahore (Rs 250)</option>
-                            <option value="Islamabad">Islamabad (Rs 250)</option>
-                            <option value="Rawalpindi">Rawalpindi (Rs 250)</option>
-                            <option value="Faisalabad">Faisalabad (Rs 250)</option>
-                            <option value="Peshawar">Peshawar (Rs 250)</option>
-                            <option value="Multan">Multan (Rs 250)</option>
-                            <option value="Sialkot">Sialkot (Rs 250)</option>
-                            <option value="Gujranwala">Gujranwala (Rs 350)</option>
-                            <option value="Quetta">Quetta (Rs 350)</option>
-                            <option value="Hyderabad">Hyderabad (Rs 350)</option>
-                            <option value="Abbottabad">Abbottabad (Rs 350)</option>
-                            <option value="Other">Other Cities (Rs 350)</option>
+                            <option value="Karachi">Karachi (PKR 250)</option>
+                            <option value="Lahore">Lahore (PKR 250)</option>
+                            <option value="Islamabad">Islamabad (PKR 250)</option>
+                            <option value="Rawalpindi">Rawalpindi (PKR 250)</option>
+                            <option value="Faisalabad">Faisalabad (PKR 250)</option>
+                            <option value="Peshawar">Peshawar (PKR 250)</option>
+                            <option value="Multan">Multan (PKR 250)</option>
+                            <option value="Sialkot">Sialkot (PKR 250)</option>
+                            <option value="Gujranwala">Gujranwala (PKR 350)</option>
+                            <option value="Quetta">Quetta (PKR 350)</option>
+                            <option value="Hyderabad">Hyderabad (PKR 350)</option>
+                            <option value="Abbottabad">Abbottabad (PKR 350)</option>
+                            <option value="Other">Other Cities (PKR 350)</option>
                           </select>
                         </div>
 

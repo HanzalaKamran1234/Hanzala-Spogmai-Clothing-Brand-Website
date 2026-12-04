@@ -26,7 +26,7 @@ export function SearchModal() {
 
   if (!isSearchOpen) return null;
 
-  const popularSearches = ["Raw Silk Peshwas", "Velvet Kaftan", "Tuxedo Blazer", "Silk Saree", "Irish Linen", "Bespoke Menswear"];
+  const popularSearches = ["Tracksuit", "Prince Coat", "Tuxedo Blazer", "Irish Linen", "Minimalist Polo", "Wool Trousers"];
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto flex items-start justify-center pt-16 sm:pt-24 px-4">
@@ -101,7 +101,7 @@ export function SearchModal() {
                   onClick={() => setIsSearchOpen(false)}
                   className="flex items-center gap-4 p-3 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/20 hover:bg-white/5 transition-all group"
                 >
-                  <div className="relative w-14 h-18 rounded-lg overflow-hidden bg-neutral-900 flex-shrink-0">
+                  <div className="relative w-14 h-[70px] overflow-hidden bg-neutral-900 flex-shrink-0">
                     <Image src={p.images[0]} alt={p.name} fill className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">

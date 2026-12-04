@@ -4,8 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Search, PackageCheck, Truck, CheckCircle2, AlertCircle, MessageCircle, ArrowRight } from "lucide-react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { Order } from "@/types";
 
 export default function OrderTrackingPage() {
@@ -55,9 +53,7 @@ export default function OrderTrackingPage() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
-      <Navbar />
-
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-24">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
         {/* Header */}
         <div className="text-center max-w-xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 text-xs uppercase tracking-widest text-white mb-4">
@@ -283,9 +279,7 @@ export default function OrderTrackingPage() {
             Open Return & Exchange Portal →
           </Link>
         </div>
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 }

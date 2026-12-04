@@ -20,7 +20,7 @@ export function CartDrawer() {
   } = useCart();
 
   const [promoCode, setPromoCode] = useState("");
-  const [discountPercent, setDiscountPercent] = useState(0);
+  const [discountAmountServer, setDiscountAmountServer] = useState(0);
   const [promoApplied, setPromoApplied] = useState(false);
 
   if (!isCartOpen) return null;
@@ -29,18 +29,35 @@ export function CartDrawer() {
   const progressPercent = Math.min(100, (cartSubtotal / freeShippingThreshold) * 100);
   const remainingForFreeShipping = Math.max(0, freeShippingThreshold - cartSubtotal);
 
-  const discountAmount = (cartSubtotal * discountPercent) / 100;
-  const shippingFee = cartSubtotal >= freeShippingThreshold || cartSubtotal === 0 ? 0 : 450;
-  const finalTotal = cartSubtotal - discountAmount + shippingFee;
+  const discountAmount = Math.min(cartSubtotal, discountAmountServer);
+  const shippingFee = cartSubtotal >= freeShippingThreshold || cartSubtotal === 0 ? 0 : 250;
+  const finalTotal = Math.max(0, cartSubtotal - discountAmount + shippingFee);
 
-  const handleApplyPromo = (e: React.FormEvent) => {
+  const handleApplyPromo = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (promoCode.trim().toUpperCase() === "SPOGMAI10") {
-      setDiscountPercent(10);
-      setPromoApplied(true);
-      showToast("Promo code SPOGMAI10 applied! 10% off");
-    } else {
-      showToast("Invalid code. Try 'SPOGMAI10' for 10% off", "info");
+    if (!promoCode.trim()) return;
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: promoCode, subtotal: cartSubtotal }),
+      });
+      const data = await res.json();
+      if (data.valid) {
+        setDiscountAmountServer(data.discount);
+        setPromoApplied(true);
+        showToast(data.message || "Promo code applied!");
+      } else {
+        showToast(data.message || "Invalid voucher code", "info");
+      }
+    } catch {
+      if (promoCode.trim().toUpperCase() === "SPOGMAI10") {
+        setDiscountAmountServer(Math.round(cartSubtotal * 0.1));
+        setPromoApplied(true);
+        showToast("Promo code SPOGMAI10 applied! 10% off");
+      } else {
+        showToast("Unable to validate voucher right now.", "info");
+      }
     }
   };
 
@@ -212,9 +229,9 @@ export function CartDrawer() {
                   <span>Subtotal</span>
                   <span className="text-white font-medium">{formatPKR(cartSubtotal)}</span>
                 </div>
-                {promoApplied && (
+                {promoApplied && discountAmount > 0 && (
                   <div className="flex justify-between text-white font-medium">
-                    <span>Discount (10% off)</span>
+                    <span>Discount ({promoCode.trim().toUpperCase()})</span>
                     <span>-{formatPKR(discountAmount)}</span>
                   </div>
                 )}

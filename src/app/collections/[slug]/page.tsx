@@ -17,7 +17,9 @@ export default function CollectionDetailPage() {
     notFound();
   }
 
-  const collectionProducts = PRODUCTS.filter((p) => p.collection === collection.title);
+  const collectionProducts = PRODUCTS.filter(
+    (p) => p.collection === collection.title || (collection.slug === "new-arrivals" && p.isNewArrival)
+  );
 
   return (
     <div className="bg-[#050505] min-h-screen text-white pb-24">

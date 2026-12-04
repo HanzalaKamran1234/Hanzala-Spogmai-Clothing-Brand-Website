@@ -4,12 +4,12 @@ import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
-import { ShoppingBag, Heart, Menu, X, User } from "lucide-react";
+import { ShoppingBag, Heart, Menu, X, User, Search } from "lucide-react";
 
 function NavbarContent() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { cartCount, wishlist, setIsCartOpen } = useCart();
+  const { cartCount, wishlist, setIsCartOpen, setIsSearchOpen } = useCart();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -73,14 +73,14 @@ function NavbarContent() {
         </div>
 
         {/* CENTER: Clean, Balanced Desktop Navigation with Active Indicator */}
-        <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+        <div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
           {navLinks.map((item) => {
             const active = isLinkActive(item.href);
             return (
               <Link
                 key={item.name}
                 href={item.href}
-                className={`relative py-1.5 text-xs uppercase tracking-[0.18em] transition-all duration-200 ${
+                className={`relative py-1.5 text-xs uppercase tracking-[0.18em] whitespace-nowrap transition-all duration-200 ${
                   active
                     ? "text-white font-medium"
                     : "text-neutral-400 hover:text-white"
@@ -95,8 +95,18 @@ function NavbarContent() {
           })}
         </div>
 
-        {/* RIGHT: Minimalist Action Controls (Account, Wishlist, Cart, Mobile Toggle) */}
-        <div className="flex items-center space-x-3 sm:space-x-4">
+        {/* RIGHT: Minimalist Action Controls (Search, Account, Wishlist, Cart, Mobile Toggle) */}
+        <div className="flex items-center space-x-2.5 sm:space-x-4">
+          {/* Search */}
+          <button
+            onClick={() => setIsSearchOpen(true)}
+            className="text-neutral-300 hover:text-white p-1.5 transition-colors"
+            aria-label="Search catalog"
+            title="Search"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+
           {/* Customer Account */}
           <Link
             href="/account"

@@ -84,16 +84,33 @@ export default function AdminDashboardPage() {
     sku: "",
     price: "",
     originalPrice: "",
-    category: "Traditional Menswear",
-    collection: "Traditional Menswear",
+    category: "Men's Tracksuit",
+    collection: "Premium Casualwear",
     description: "",
-    fabric: "Pure 80g Raw Silk & Worsted Wool",
-    stockQuantity: "20",
+    fabric: "Soft-Finish Casualwear Knit",
+    sizes: "S, M, L, XL, XXL",
+    stockQuantity: "25",
     images: "",
     isNewArrival: true,
     isBestSeller: false,
     isFeatured: true,
   });
+
+  const [editingProduct, setEditingProduct] = useState<{
+    id: string;
+    name: string;
+    subtitle: string;
+    category: string;
+    description: string;
+    price: string;
+    sizes: string;
+    stockQuantity: string;
+    images: string;
+    inStock: boolean;
+    isNewArrival: boolean;
+    isBestSeller: boolean;
+    isFeatured: boolean;
+  } | null>(null);
 
   const [isAddCouponOpen, setIsAddCouponOpen] = useState(false);
   const [newCoupon, setNewCoupon] = useState({
@@ -246,10 +263,13 @@ export default function AdminDashboardPage() {
           price: Number(newProduct.price),
           originalPrice: newProduct.originalPrice ? Number(newProduct.originalPrice) : undefined,
           stockQuantity: Number(newProduct.stockQuantity),
+          sizes: newProduct.sizes
+            ? newProduct.sizes.split(",").map((s) => s.trim()).filter(Boolean)
+            : ["S", "M", "L", "XL", "XXL"],
           images: newProduct.images
-            ? newProduct.images.split(",").map((s) => s.trim())
+            ? newProduct.images.split(",").map((s) => s.trim()).filter(Boolean)
             : [
-                "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=1200&auto=format&fit=crop",
+                "/images/products/tracksuit-woodland-camo.jpg",
               ],
         }),
       });
@@ -260,6 +280,67 @@ export default function AdminDashboardPage() {
       }
     } catch {
       alert("Error adding product");
+    }
+  };
+
+  // Open Edit Product modal
+  const openEditProduct = (p: Product) => {
+    setEditingProduct({
+      id: p.id,
+      name: p.name,
+      subtitle: p.subtitle || "",
+      category: p.category,
+      description: p.description || "",
+      price: String(p.price),
+      sizes: p.sizes.join(", "),
+      stockQuantity: String(p.stockQuantity),
+      images: p.images.join(", "),
+      inStock: p.inStock,
+      isNewArrival: Boolean(p.isNewArrival),
+      isBestSeller: Boolean(p.isBestSeller),
+      isFeatured: Boolean(p.isFeatured),
+    });
+  };
+
+  // Update Existing Product
+  const handleUpdateProduct = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingProduct) return;
+    try {
+      const parsedStock = Math.max(0, Number(editingProduct.stockQuantity) || 0);
+      const res = await fetch(`/api/products/${editingProduct.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: editingProduct.name.trim(),
+          subtitle: editingProduct.subtitle.trim(),
+          category: editingProduct.category,
+          description: editingProduct.description.trim(),
+          price: Number(editingProduct.price),
+          sizes: editingProduct.sizes
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          stockQuantity: parsedStock,
+          inStock: editingProduct.inStock && parsedStock > 0,
+          images: editingProduct.images
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          isNewArrival: editingProduct.isNewArrival,
+          isBestSeller: editingProduct.isBestSeller,
+          isFeatured: editingProduct.isFeatured,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setEditingProduct(null);
+        fetchData();
+      } else {
+        alert(data.error || "Failed to update product");
+      }
+    } catch {
+      alert("Error updating product");
     }
   };
 
@@ -986,25 +1067,36 @@ export default function AdminDashboardPage() {
               {products.map((p) => (
                 <div key={p.id} className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between">
                   <div>
-                    <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-neutral-900 mb-3">
+                    <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-neutral-900 mb-3">
                       <Image src={p.images[0] || ""} alt={p.name} fill className="object-cover" />
-                      <div className="absolute top-2 left-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] uppercase font-mono bg-black/60 text-white">
+                      <div className="absolute top-2 left-2 flex gap-1">
+                        <span className="px-2 py-0.5 rounded text-[10px] uppercase font-mono bg-black/75 text-white">
                           {p.category}
                         </span>
+                        {!p.inStock && (
+                          <span className="px-2 py-0.5 rounded text-[10px] uppercase font-mono bg-red-500/80 text-white">
+                            Hidden / Out
+                          </span>
+                        )}
                       </div>
                     </div>
 
                     <h3 className="text-xs font-semibold text-white truncate">{p.name}</h3>
                     <div className="text-xs font-mono font-bold text-white mt-1">
-                      PKR {p.price.toLocaleString()}
+                      {formatPKR(p.price)}
                     </div>
                     <div className="text-[11px] text-white/50 mt-1">
-                      Stock: <strong className="text-white">{p.stockQuantity} pcs</strong>
+                      Stock: <strong className="text-white">{p.stockQuantity} pcs</strong> • Sizes: {p.sizes.join(", ")}
                     </div>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-white/10 flex gap-2">
+                    <button
+                      onClick={() => openEditProduct(p)}
+                      className="flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white text-white hover:text-black text-xs font-medium transition-colors"
+                    >
+                      Edit
+                    </button>
                     <button
                       onClick={() => handleDeleteProduct(p.id)}
                       className="flex-1 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-medium transition-colors"
@@ -1057,12 +1149,49 @@ export default function AdminDashboardPage() {
                     </div>
 
                     <div>
+                      <label className="text-xs text-white/50 block mb-1">Category</label>
+                      <select
+                        value={newProduct.category}
+                        onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
+                        className="w-full bg-neutral-900 border border-white/10 rounded-lg p-2.5 text-xs text-white"
+                      >
+                        <option value="Men's Tracksuit">Men&apos;s Tracksuit</option>
+                        <option value="Premium Casualwear">Premium Casualwear</option>
+                        <option value="Traditional Menswear">Traditional Menswear</option>
+                        <option value="Formal Wear">Formal Wear</option>
+                        <option value="Modern Classics">Modern Classics</option>
+                        <option value="Everyday Essentials">Everyday Essentials</option>
+                        <option value="Accessories">Accessories</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="text-xs text-white/50 block mb-1">Description</label>
+                      <textarea
+                        rows={2}
+                        value={newProduct.description}
+                        onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs text-white/50 block mb-1">Sizes (comma separated)</label>
+                      <input
+                        type="text"
+                        value={newProduct.sizes}
+                        onChange={(e) => setNewProduct({ ...newProduct, sizes: e.target.value })}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white"
+                      />
+                    </div>
+
+                    <div>
                       <label className="text-xs text-white/50 block mb-1">Image URLs (comma separated)</label>
                       <input
                         type="text"
                         value={newProduct.images}
                         onChange={(e) => setNewProduct({ ...newProduct, images: e.target.value })}
-                        placeholder="https://images.unsplash.com/..."
+                        placeholder="/images/products/tracksuit-woodland-camo.jpg"
                         className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white"
                       />
                     </div>
@@ -1080,6 +1209,131 @@ export default function AdminDashboardPage() {
                         className="flex-1 py-2.5 rounded-xl bg-white text-black text-xs font-semibold uppercase tracking-wider"
                       >
                         Publish Garment
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* Edit Product Modal */}
+            {editingProduct && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+                <div className="relative w-full max-w-xl bg-[#0a0a0a] border border-white/15 rounded-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+                  <h3 className="text-lg font-bold text-white mb-4">Edit Product Details</h3>
+                  <form onSubmit={handleUpdateProduct} className="space-y-4">
+                    <div>
+                      <label className="text-xs text-white/50 block mb-1">Product Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={editingProduct.name}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-xs text-white/50 block mb-1">Price (PKR)</label>
+                        <input
+                          type="number"
+                          required
+                          value={editingProduct.price}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, price: e.target.value })}
+                          className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white font-mono"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs text-white/50 block mb-1">Stock Quantity</label>
+                        <input
+                          type="number"
+                          required
+                          value={editingProduct.stockQuantity}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, stockQuantity: e.target.value })}
+                          className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white font-mono"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-xs text-white/50 block mb-1">Description</label>
+                      <textarea
+                        rows={3}
+                        value={editingProduct.description}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs text-white/50 block mb-1">Sizes (comma separated)</label>
+                      <input
+                        type="text"
+                        value={editingProduct.sizes}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, sizes: e.target.value })}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs text-white/50 block mb-1">Image URLs (comma separated)</label>
+                      <textarea
+                        rows={2}
+                        value={editingProduct.images}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, images: e.target.value })}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-white font-mono"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={editingProduct.inStock}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, inStock: e.target.checked })}
+                        />
+                        <span>In Stock / Visible</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={editingProduct.isNewArrival}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, isNewArrival: e.target.checked })}
+                        />
+                        <span>New Arrival</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={editingProduct.isBestSeller}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, isBestSeller: e.target.checked })}
+                        />
+                        <span>Best Seller</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={editingProduct.isFeatured}
+                          onChange={(e) => setEditingProduct({ ...editingProduct, isFeatured: e.target.checked })}
+                        />
+                        <span>Featured</span>
+                      </label>
+                    </div>
+
+                    <div className="flex gap-3 pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setEditingProduct(null)}
+                        className="flex-1 py-2.5 rounded-xl border border-white/10 text-xs font-semibold text-white"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="flex-1 py-2.5 rounded-xl bg-white text-black text-xs font-semibold uppercase tracking-wider"
+                      >
+                        Save Changes
                       </button>
                     </div>
                   </form>

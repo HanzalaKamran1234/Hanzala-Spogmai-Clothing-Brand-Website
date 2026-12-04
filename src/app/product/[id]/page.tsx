@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound, useParams } from "next/navigation";
+import { notFound, useParams, useRouter } from "next/navigation";
 import { PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/product/ProductCard";
 import { useCart } from "@/context/CartContext";
@@ -17,16 +17,17 @@ import {
   Truck,
   ShieldCheck,
   RotateCcw,
-  Scissors,
   Star,
   ChevronRight,
+  ChevronLeft,
   Check,
   Share2,
-  Sparkles,
+  Zap,
 } from "lucide-react";
 
 export default function ProductDetailPage() {
   const routeParams = useParams();
+  const router = useRouter();
   const productId = routeParams?.id as string;
   const product = PRODUCTS.find((p) => p.id === productId);
 
@@ -43,22 +44,68 @@ export default function ProductDetailPage() {
   const [activeTab, setActiveTab] = useState<"details" | "fabric" | "shipping">("details");
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
 
+  // Touch swipe tracking for mobile gallery
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+
   const isFavorited = isInWishlist(product.id);
 
-  // Related products from same collection or category
+  // Related products from same category, collection, or fallback featured pieces
   const relatedProducts = PRODUCTS.filter(
     (p) => p.id !== product.id && (p.category === product.category || p.collection === product.collection)
-  ).slice(0, 4);
+  )
+    .concat(PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category && p.collection !== product.collection))
+    .filter((p, idx, arr) => arr.findIndex((x) => x.id === p.id) === idx)
+    .slice(0, 4);
+
+  const handlePrevImage = () => {
+    setSelectedImage((prev) => (prev === 0 ? product.images.length - 1 : prev - 1));
+  };
+
+  const handleNextImage = () => {
+    setSelectedImage((prev) => (prev === product.images.length - 1 ? 0 : prev + 1));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null || product.images.length <= 1) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < 0) {
+        handleNextImage();
+      } else {
+        handlePrevImage();
+      }
+    }
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
+
+  const handleSelectColor = (colorName: string, index: number) => {
+    setSelectedColor(colorName);
+    if (product.colors.length === product.images.length && index < product.images.length) {
+      setSelectedImage(index);
+    }
+  };
 
   const handleAddToCart = () => {
+    if (!product.inStock) return;
     addToCart(product, selectedSize, selectedColor, quantity);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const handleBuyNowCOD = () => {
+  const handleBuyNow = () => {
+    if (!product.inStock) return;
     addToCart(product, selectedSize, selectedColor, quantity);
-    setIsCartOpen(true);
+    setIsCartOpen(false);
+    router.push("/cart");
   };
 
   const handleShare = () => {
@@ -68,10 +115,16 @@ export default function ProductDetailPage() {
     }
   };
 
+  const stockLabel = !product.inStock
+    ? "Out of Stock"
+    : product.stockQuantity <= 5
+    ? `Low Stock — Only ${product.stockQuantity} Left`
+    : `In Stock (${product.stockQuantity} Available)`;
+
   return (
-    <div className="bg-[#050505] min-h-screen text-white pb-24">
+    <div className="bg-[#000000] min-h-screen text-[#FFFFFF] pb-24">
       {/* Breadcrumb Navigation */}
-      <div className="border-b border-white/10 bg-black/40 py-3.5">
+      <div className="border-b border-white/10 bg-[#080808] py-3.5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center text-xs text-neutral-400 gap-2 flex-wrap">
           <Link href="/" className="hover:text-white transition-colors">
             Home
@@ -81,7 +134,10 @@ export default function ProductDetailPage() {
             Shop
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-          <Link href={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-white transition-colors">
+          <Link
+            href={`/shop?category=${encodeURIComponent(product.category)}`}
+            className="hover:text-white transition-colors"
+          >
             {product.category}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
@@ -89,91 +145,162 @@ export default function ProductDetailPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* ============ LEFT: IMAGE GALLERY (7 COLS) ============ */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          {/* ============ LEFT: INTERACTIVE IMAGE GALLERY (7 COLS) ============ */}
           <div className="lg:col-span-7 flex flex-col-reverse md:flex-row gap-4">
-            {/* Thumbnails */}
+            {/* Clickable Thumbnails */}
             {product.images.length > 1 && (
-              <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto max-h-[640px] scrollbar-none">
+              <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto md:max-h-[660px] pb-1 md:pb-0">
                 {product.images.map((img, idx) => (
                   <button
-                    key={idx}
+                    key={img + idx}
+                    type="button"
                     onClick={() => setSelectedImage(idx)}
-                    className={`relative w-20 h-28 flex-shrink-0 rounded-xl overflow-hidden border transition-all ${
+                    aria-label={`View image ${idx + 1}`}
+                    className={`relative w-20 aspect-[4/5] flex-shrink-0 overflow-hidden border transition-all ${
                       selectedImage === idx
-                        ? "border-white ring-2 ring-white/20"
-                        : "border-white/15 opacity-60 hover:opacity-100"
+                        ? "border-white opacity-100"
+                        : "border-white/15 opacity-55 hover:opacity-100"
                     }`}
                   >
-                    <Image src={img} alt={`${product.name} thumb ${idx}`} fill className="object-cover" />
+                    <Image
+                      src={img}
+                      alt={`${product.name} thumbnail ${idx + 1}`}
+                      fill
+                      className="object-cover"
+                      sizes="80px"
+                    />
                   </button>
                 ))}
               </div>
             )}
 
-            {/* Main Image Viewport */}
-            <div className="flex-1 relative aspect-[3/4] rounded-3xl overflow-hidden bg-neutral-900 border border-white/10 group shadow-2xl">
+            {/* Main Image Viewport with Touch Swipe & Prev/Next Controls */}
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="flex-1 relative aspect-[4/5] overflow-hidden bg-[#111111] border border-white/15 group select-none touch-pan-y"
+            >
               <Image
-                src={product.images[selectedImage]}
-                alt={product.name}
+                src={product.images[selectedImage] || product.images[0]}
+                alt={`${product.name} — view ${selectedImage + 1}`}
                 fill
                 priority
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                sizes="(max-width: 1024px) 100vw, 58vw"
               />
 
-              {/* Floating Badges */}
-              <div className="absolute top-4 left-4 flex flex-col gap-2">
+              {/* Top Badges */}
+              <div className="absolute top-4 left-4 flex flex-col gap-1.5 z-10">
                 {product.isNewArrival && (
-                  <span className="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-white text-black shadow-md">
+                  <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] bg-white text-black">
                     New Arrival
                   </span>
                 )}
                 {product.isBestSeller && (
-                  <span className="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-black/80 backdrop-blur-md text-white border border-white/20">
-                    Bestseller
+                  <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] bg-black/85 text-white border border-white/25">
+                    Signature
                   </span>
                 )}
               </div>
 
-              {/* Image index counter */}
-              <div className="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full text-[11px] text-white/80">
-                {selectedImage + 1} / {product.images.length}
+              {/* Left / Right Navigation Arrows */}
+              {product.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrevImage}
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-black/75 border border-white/20 text-white hover:bg-white hover:text-black transition-colors flex items-center justify-center z-10"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextImage}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-black/75 border border-white/20 text-white hover:bg-white hover:text-black transition-colors flex items-center justify-center z-10"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+
+              {/* Image Index Counter & Mobile Swipe Dots */}
+              <div className="absolute bottom-4 inset-x-4 flex items-center justify-between z-10 pointer-events-none">
+                {product.images.length > 1 ? (
+                  <div className="flex items-center gap-1.5 bg-black/75 border border-white/15 px-2.5 py-1.5 pointer-events-auto">
+                    {product.images.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setSelectedImage(idx)}
+                        aria-label={`Select photo ${idx + 1}`}
+                        className={`h-1.5 transition-all ${
+                          selectedImage === idx ? "w-5 bg-white" : "w-1.5 bg-white/40 hover:bg-white/70"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <span />
+                )}
+                <div className="bg-black/80 border border-white/15 px-3 py-1 text-[11px] font-mono text-white">
+                  {selectedImage + 1} / {product.images.length}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* ============ RIGHT: DETAILS & ACTIONS (5 COLS) ============ */}
+          {/* ============ RIGHT: DETAILS & PURCHASE CONTROLS (5 COLS) ============ */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
-            <div className="space-y-5">
+            <div className="space-y-6">
               <div>
-                <span className="text-xs uppercase tracking-[0.25em] text-neutral-400 font-medium">
-                  {product.category} • {product.collection}
-                </span>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-white mt-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] uppercase tracking-[0.28em] text-[#777777] font-mono">
+                    {product.category} • {product.sku}
+                  </span>
+                  <span
+                    className={`text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 border ${
+                      product.inStock
+                        ? "border-white/30 text-white bg-white/5"
+                        : "border-white/15 text-neutral-500 bg-black"
+                    }`}
+                  >
+                    {stockLabel}
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-normal text-white mt-2 leading-tight">
                   {product.name}
                 </h1>
-                <p className="text-xs sm:text-sm text-neutral-400 mt-1">{product.subtitle}</p>
+                <p className="text-xs sm:text-sm text-neutral-400 mt-1.5 font-light">
+                  {product.subtitle}
+                </p>
               </div>
 
               {/* Price & Rating */}
-              <div className="flex items-center justify-between py-3 border-y border-white/10">
+              <div className="flex items-center justify-between py-4 border-y border-white/10">
                 <div className="flex items-baseline gap-3">
-                  <span className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                  <span className="text-2xl sm:text-3xl font-serif font-semibold text-white tracking-wide">
                     {formatPKR(product.price)}
                   </span>
-                  {product.originalPrice && (
+                  {product.originalPrice && product.originalPrice > product.price && (
                     <span className="text-sm text-neutral-500 line-through">
                       {formatPKR(product.originalPrice)}
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs text-amber-400">
+                <div className="flex items-center gap-1.5 text-xs text-white">
                   <div className="flex">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                      <Star
+                        key={i}
+                        className={`w-3.5 h-3.5 ${
+                          i < Math.round(product.rating) ? "fill-white text-white" : "text-white/25"
+                        }`}
+                      />
                     ))}
                   </div>
                   <span className="font-semibold text-white ml-1">{product.rating}</span>
@@ -181,26 +308,29 @@ export default function ProductDetailPage() {
                 </div>
               </div>
 
-              {/* Color Selection */}
+              {/* Color / Edition Selection */}
               {product.colors.length > 0 && (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex justify-between text-xs">
-                    <span className="text-neutral-400">Color Palette:</span>
+                    <span className="text-neutral-400 uppercase tracking-wider text-[11px]">
+                      Edition / Color:
+                    </span>
                     <span className="text-white font-medium">{selectedColor}</span>
                   </div>
-                  <div className="flex gap-2">
-                    {product.colors.map((c) => (
+                  <div className="flex gap-2 flex-wrap">
+                    {product.colors.map((c, idx) => (
                       <button
                         key={c.name}
-                        onClick={() => setSelectedColor(c.name)}
-                        className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs transition-all ${
+                        type="button"
+                        onClick={() => handleSelectColor(c.name, idx)}
+                        className={`flex items-center gap-2 px-3.5 py-2 border text-xs transition-all ${
                           selectedColor === c.name
-                            ? "border-white bg-white/15 text-white"
-                            : "border-white/15 bg-white/5 text-neutral-400 hover:text-white"
+                            ? "border-white bg-white/10 text-white"
+                            : "border-white/15 bg-[#111111] text-neutral-400 hover:text-white hover:border-white/30"
                         }`}
                       >
                         <span
-                          className="w-3 h-3 rounded-full border border-white/30"
+                          className="w-3 h-3 border border-white/40 flex-shrink-0"
                           style={{ backgroundColor: c.hex }}
                         />
                         <span>{c.name}</span>
@@ -211,26 +341,29 @@ export default function ProductDetailPage() {
               )}
 
               {/* Size Selection */}
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs">
-                  <span className="text-neutral-400">Select Size:</span>
+              <div className="space-y-2.5">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="text-neutral-400 uppercase tracking-wider text-[11px]">
+                    Select Size:
+                  </span>
                   <button
                     type="button"
                     onClick={() => setIsSizeGuideOpen(true)}
-                    className="text-emerald-400 hover:text-emerald-300 underline font-medium"
+                    className="text-white hover:text-neutral-300 underline underline-offset-4 text-[11px] uppercase tracking-wider"
                   >
-                    Interactive Size Guide & Fit Calculator →
+                    Size Guide →
                   </button>
                 </div>
-                <div className="grid grid-cols-6 gap-2">
+                <div className="grid grid-cols-5 sm:grid-cols-6 gap-2">
                   {product.sizes.map((sz) => (
                     <button
                       key={sz}
+                      type="button"
                       onClick={() => setSelectedSize(sz)}
-                      className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all text-center ${
+                      className={`py-2.5 border text-xs font-semibold uppercase tracking-wider transition-all text-center ${
                         selectedSize === sz
-                          ? "bg-white text-black font-bold shadow-lg"
-                          : "bg-white/5 border border-white/15 text-neutral-300 hover:bg-white/10"
+                          ? "bg-white text-black border-white"
+                          : "bg-[#111111] border-white/15 text-neutral-300 hover:border-white/40 hover:text-white"
                       }`}
                     >
                       {sz}
@@ -238,60 +371,69 @@ export default function ProductDetailPage() {
                   ))}
                 </div>
                 {selectedSize === "Custom" && (
-                  <p className="text-[11px] text-emerald-400 bg-emerald-950/30 border border-emerald-500/20 p-2.5 rounded-xl">
-                    Custom order selected: Our master tailor will coordinate with you via WhatsApp after ordering to record your exact chest, waist, shoulder pitch, and sleeve length measurements.
+                  <p className="text-[11px] text-neutral-300 bg-[#111111] border border-white/20 p-3">
+                    Custom order selected: Our tailor will coordinate with you via WhatsApp (+92 370 0349146) after ordering to confirm your measurements.
                   </p>
                 )}
               </div>
 
               {/* Quantity */}
               <div className="flex items-center gap-4 pt-1">
-                <span className="text-xs text-neutral-400">Quantity:</span>
-                <div className="flex items-center border border-white/20 rounded-full px-3 py-1 bg-black">
+                <span className="text-[11px] uppercase tracking-wider text-neutral-400">Quantity:</span>
+                <div className="flex items-center border border-white/20 bg-[#111111]">
                   <button
+                    type="button"
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="text-neutral-400 hover:text-white px-1 text-sm"
+                    className="text-neutral-400 hover:text-white px-3.5 py-2 text-sm transition-colors"
+                    aria-label="Decrease quantity"
                   >
                     -
                   </button>
                   <span className="text-xs font-semibold px-4">{quantity}</span>
                   <button
+                    type="button"
                     onClick={() => setQuantity(quantity + 1)}
-                    className="text-neutral-400 hover:text-white px-1 text-sm"
+                    className="text-neutral-400 hover:text-white px-3.5 py-2 text-sm transition-colors"
+                    aria-label="Increase quantity"
                   >
                     +
                   </button>
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="space-y-3 pt-3">
-                <div className="flex gap-3">
+              {/* Purchase Buttons: Add to Cart + Buy Now */}
+              <div className="space-y-3 pt-2">
+                <div className="flex gap-2.5">
                   <button
+                    type="button"
                     onClick={handleAddToCart}
-                    className={`flex-1 py-4 rounded-full text-xs uppercase tracking-widest font-bold transition-all duration-300 flex items-center justify-center gap-2 ${
-                      added
-                        ? "bg-emerald-500 text-white"
-                        : "bg-white text-black hover:bg-neutral-200 shadow-[0_0_25px_rgba(255,255,255,0.2)]"
+                    disabled={!product.inStock}
+                    className={`flex-1 py-4 text-xs uppercase tracking-[0.22em] font-semibold transition-all flex items-center justify-center gap-2 border ${
+                      !product.inStock
+                        ? "bg-neutral-800 text-neutral-500 border-white/10 cursor-not-allowed"
+                        : added
+                        ? "bg-[#222222] text-white border-white"
+                        : "bg-white text-black border-white hover:bg-neutral-200"
                     }`}
                   >
                     {added ? (
                       <>
-                        <Check className="w-4 h-4" /> Added to Bag
+                        <Check className="w-4 h-4" /> Added to Cart
                       </>
                     ) : (
                       <>
-                        <ShoppingBag className="w-4 h-4" /> Add to Bag • {formatPKR(product.price * quantity)}
+                        <ShoppingBag className="w-4 h-4" /> Add to Cart • {formatPKR(product.price * quantity)}
                       </>
                     )}
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => toggleWishlist(product.id)}
-                    className={`p-4 rounded-full border transition-all ${
+                    className={`px-4 border transition-colors ${
                       isFavorited
                         ? "bg-white text-black border-white"
-                        : "border-white/20 text-white hover:bg-white/10"
+                        : "border-white/20 text-white hover:border-white"
                     }`}
                     title="Save to Wishlist"
                     aria-label="Wishlist"
@@ -300,9 +442,10 @@ export default function ProductDetailPage() {
                   </button>
 
                   <button
+                    type="button"
                     onClick={handleShare}
-                    className="p-4 rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors"
-                    title="Share Creation"
+                    className="px-4 border border-white/20 text-white hover:border-white transition-colors"
+                    title="Share Product"
                     aria-label="Share"
                   >
                     <Share2 className="w-4 h-4" />
@@ -310,67 +453,72 @@ export default function ProductDetailPage() {
                 </div>
 
                 <button
-                  onClick={handleBuyNowCOD}
-                  className="w-full py-3.5 rounded-full border border-emerald-500/40 bg-emerald-950/20 text-emerald-300 hover:bg-emerald-900/30 text-xs uppercase tracking-widest font-semibold transition-all flex items-center justify-center gap-2"
+                  type="button"
+                  onClick={handleBuyNow}
+                  disabled={!product.inStock}
+                  className="w-full py-3.5 border border-white/30 bg-[#111111] text-white hover:bg-white hover:text-black text-xs uppercase tracking-[0.22em] font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                 >
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>Order with Cash on Delivery</span>
+                  <Zap className="w-4 h-4" />
+                  <span>Buy Now — Checkout ({formatPKR(product.price * quantity)})</span>
                 </button>
               </div>
 
               {/* Trust Badges */}
-              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/10 text-[11px] text-neutral-400">
+              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/10 text-[11px] text-neutral-300">
                 <div className="flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-white" />
-                  <span>Complimentary Shipping</span>
+                  <Truck className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>PKR 250–350 Express Shipping</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-white" />
-                  <span>100% Genuine Artisan Silk</span>
+                  <ShieldCheck className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>Cash on Delivery Nationwide</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Scissors className="w-4 h-4 text-white" />
-                  <span>Bespoke Hand Pleating</span>
+                  <Check className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>Authentic SPOGMAI Quality</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <RotateCcw className="w-4 h-4 text-white" />
-                  <span>14-Day Easy Exchange</span>
+                  <RotateCcw className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>14-Day Size Exchange</span>
                 </div>
               </div>
             </div>
 
-            {/* Information Tabs */}
+            {/* Information Tabs: Product Details, Care, Shipping */}
             <div className="pt-6 border-t border-white/10">
-              <div className="flex gap-4 border-b border-white/10 pb-3 text-xs uppercase tracking-wider">
+              <div className="flex gap-6 border-b border-white/10 pb-3 text-xs uppercase tracking-[0.18em]">
                 <button
+                  type="button"
                   onClick={() => setActiveTab("details")}
                   className={`pb-1 transition-colors relative ${
                     activeTab === "details" ? "text-white font-semibold" : "text-neutral-500 hover:text-white"
                   }`}
                 >
-                  Details & Craft
+                  Product Details
                   {activeTab === "details" && (
                     <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-white" />
                   )}
                 </button>
                 <button
+                  type="button"
                   onClick={() => setActiveTab("fabric")}
                   className={`pb-1 transition-colors relative ${
                     activeTab === "fabric" ? "text-white font-semibold" : "text-neutral-500 hover:text-white"
                   }`}
                 >
-                  Fabric & Care
+                  Care & Finish
                   {activeTab === "fabric" && (
                     <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-white" />
                   )}
                 </button>
                 <button
+                  type="button"
                   onClick={() => setActiveTab("shipping")}
                   className={`pb-1 transition-colors relative ${
                     activeTab === "shipping" ? "text-white font-semibold" : "text-neutral-500 hover:text-white"
                   }`}
                 >
-                  Delivery & COD
+                  Shipping Info
                   {activeTab === "shipping" && (
                     <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-white" />
                   )}
@@ -381,7 +529,7 @@ export default function ProductDetailPage() {
                 {activeTab === "details" && (
                   <div className="space-y-3">
                     <p>{product.description}</p>
-                    <ul className="list-disc pl-4 space-y-1 text-neutral-400">
+                    <ul className="list-disc pl-4 space-y-1.5 text-neutral-400">
                       {product.details.map((detail, idx) => (
                         <li key={idx}>{detail}</li>
                       ))}
@@ -392,10 +540,10 @@ export default function ProductDetailPage() {
                 {activeTab === "fabric" && (
                   <div className="space-y-3">
                     <p>
-                      <strong className="text-white">Textile Composition:</strong> {product.fabric}
+                      <strong className="text-white">Construction:</strong> {product.fabric}
                     </p>
-                    <p className="font-semibold text-white">Care Recommendations:</p>
-                    <ul className="list-disc pl-4 space-y-1 text-neutral-400">
+                    <p className="font-semibold text-white">Care Instructions:</p>
+                    <ul className="list-disc pl-4 space-y-1.5 text-neutral-400">
                       {product.careInstructions.map((c, idx) => (
                         <li key={idx}>{c}</li>
                       ))}
@@ -404,15 +552,19 @@ export default function ProductDetailPage() {
                 )}
 
                 {activeTab === "shipping" && (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5 text-neutral-300">
                     <p>
-                      <strong className="text-white">Karachi & Lahore:</strong> 1-2 business days express dispatch.
+                      <strong className="text-white">Major Cities (Karachi, Lahore, Islamabad, Rawalpindi):</strong>{" "}
+                      {formatPKR(250)} — 1 to 2 business days express dispatch.
                     </p>
                     <p>
-                      <strong className="text-white">Nationwide Pakistan:</strong> 2-4 business days via verified courier.
+                      <strong className="text-white">Nationwide Pakistan:</strong> {formatPKR(350)} — 2 to 4 business days via verified courier.
                     </p>
                     <p>
-                      <strong className="text-white">Payment:</strong> Cash on Delivery available across all cities and towns.
+                      <strong className="text-white">Complimentary Shipping:</strong> Free express shipping on orders above {formatPKR(10000)}.
+                    </p>
+                    <p>
+                      <strong className="text-white">Payment Options:</strong> Cash on Delivery (COD), JazzCash, and Easypaisa.
                     </p>
                   </div>
                 )}
@@ -421,27 +573,27 @@ export default function ProductDetailPage() {
           </div>
         </div>
 
-        {/* Complete The Look: Curated Sartorial Ensembles */}
+        {/* Complete The Look */}
         <CompleteTheLook currentProduct={product} allProducts={PRODUCTS} />
 
-        {/* Client Reviews Section: Live Verified Reviews Engine */}
+        {/* Client Reviews */}
         <ProductReviews productId={product.id} productName={product.name} />
 
-        {/* Related Creations */}
+        {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <section className="mt-24 pt-16 border-t border-white/10">
+          <section className="mt-20 pt-16 border-t border-white/10">
             <div className="flex justify-between items-end mb-10">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.25em] text-neutral-400">
-                  Curated Pairings
+                <span className="text-[11px] uppercase tracking-[0.25em] text-[#777777] font-mono">
+                  Curated Selection
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">
-                  You May Also Admire
+                <h2 className="text-2xl sm:text-3xl font-serif font-light text-white mt-1">
+                  Related Products
                 </h2>
               </div>
               <Link
                 href="/shop"
-                className="text-xs uppercase tracking-widest text-neutral-300 hover:text-white border-b border-white/20 pb-0.5"
+                className="text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white border-b border-white/25 pb-0.5"
               >
                 View All
               </Link>
@@ -454,7 +606,7 @@ export default function ProductDetailPage() {
             </div>
           </section>
         )}
-        {/* Size Guide & Fit Recommender Modal */}
+
         <SizeGuideModal
           isOpen={isSizeGuideOpen}
           onClose={() => setIsSizeGuideOpen(false)}
