@@ -87,26 +87,26 @@ export default function ReturnRequestPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-white text-black selection:bg-white selection:text-black">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
         <Link
           href="/returns"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white/50 hover:text-white mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-black/55 hover:text-black mb-8 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Return & Exchange Policy
         </Link>
 
         {step === 1 ? (
-          <div className="bg-neutral-900/60 border border-white/10 p-6 sm:p-8">
+          <div className="bg-[#F5F5F5] border border-black/10 p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-white/5 border border-white/10 flex items-center justify-center text-white">
-                <RefreshCw className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 bg-[#F5F5F5] border border-black/10 flex items-center justify-center text-black">
+                <RefreshCw className="w-5 h-5 text-black" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-serif text-white tracking-wide">
+                <h1 className="text-xl sm:text-2xl font-serif text-black tracking-wide">
                   Return & Exchange Request Portal
                 </h1>
-                <p className="text-xs text-white/50 uppercase tracking-widest">
+                <p className="text-xs text-black/55 uppercase tracking-widest">
                   Bespoke Client Satisfaction Guarantee
                 </p>
               </div>
@@ -123,7 +123,7 @@ export default function ReturnRequestPage() {
               {/* Order Reference & Contact */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                     Order Number *
                   </label>
                   <input
@@ -132,11 +132,11 @@ export default function ReturnRequestPage() {
                     value={orderNumber}
                     onChange={(e) => setOrderNumber(e.target.value)}
                     placeholder="e.g. SPOG-784210"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white font-mono"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-xl px-4 py-2.5 text-xs text-black focus:outline-none focus:border-black font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -145,14 +145,14 @@ export default function ReturnRequestPage() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g. Daniyal Khan"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-xl px-4 py-2.5 text-xs text-black focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                     Pakistani Mobile (WhatsApp) *
                   </label>
                   <input
@@ -161,11 +161,11 @@ export default function ReturnRequestPage() {
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="0300 1234567"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white font-mono"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-xl px-4 py-2.5 text-xs text-black focus:outline-none focus:border-black font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                     Email Address
                   </label>
                   <input
@@ -173,7 +173,7 @@ export default function ReturnRequestPage() {
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="patron@example.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-xl px-4 py-2.5 text-xs text-black focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
@@ -181,7 +181,7 @@ export default function ReturnRequestPage() {
               {/* Garment Details */}
               <div className="grid grid-cols-3 gap-4">
                 <div className="col-span-2">
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                     Garment Name / Description *
                   </label>
                   <input
@@ -190,17 +190,17 @@ export default function ReturnRequestPage() {
                     value={productName}
                     onChange={(e) => setProductName(e.target.value)}
                     placeholder="e.g. Obsidian Raw Silk Prince Coat"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-xl px-4 py-2.5 text-xs text-black focus:outline-none focus:border-black"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                     Current Size *
                   </label>
                   <select
                     value={currentSize}
                     onChange={(e) => setCurrentSize(e.target.value)}
-                    className="w-full bg-[#111] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-white"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-xl px-3 py-2.5 text-xs text-black focus:outline-none focus:border-black"
                   >
                     {["S", "M", "L", "XL", "XXL", "Custom"].map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -211,13 +211,13 @@ export default function ReturnRequestPage() {
 
               {/* Reason */}
               <div>
-                <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                   Reason for Adjustment *
                 </label>
                 <select
                   value={reason}
                   onChange={(e) => setReason(e.target.value as any)}
-                  className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
+                  className="w-full bg-[#F5F5F5] border border-black/10 rounded-xl px-4 py-2.5 text-xs text-black focus:outline-none focus:border-black"
                 >
                   <option value="Size too small">Size too small (Need larger cut)</option>
                   <option value="Size too large">Size too large (Need more tapered cut)</option>
@@ -229,7 +229,7 @@ export default function ReturnRequestPage() {
 
               {/* Action Requested */}
               <div>
-                <label className="block text-xs uppercase tracking-wider text-white/50 mb-2">
+                <label className="block text-xs uppercase tracking-wider text-black/55 mb-2">
                   Preferred Resolution *
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -245,12 +245,12 @@ export default function ReturnRequestPage() {
                       onClick={() => setAction(act.id as any)}
                       className={`p-3 rounded-xl border text-left transition-all ${
                         action === act.id
-                          ? "bg-white text-black border-white"
-                          : "bg-white/5 text-white/70 border-white/10 hover:border-white/30"
+                          ? "bg-black text-white border-black"
+                          : "bg-[#F5F5F5] text-black/70 border-black/10 hover:border-black/30"
                       }`}
                     >
                       <div className="text-xs font-semibold">{act.label}</div>
-                      <div className={`text-[10px] mt-0.5 ${action === act.id ? "text-black/60" : "text-white/40"}`}>
+                      <div className={`text-[10px] mt-0.5 ${action === act.id ? "text-black/60" : "text-black/50"}`}>
                         {act.desc}
                       </div>
                     </button>
@@ -260,8 +260,8 @@ export default function ReturnRequestPage() {
 
               {/* Conditional: Replacement Size */}
               {action === "Exchange Size" && (
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-2">
+                <div className="p-4 rounded-xl bg-[#F5F5F5] border border-black/10">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-2">
                     Select Desired Replacement Size *
                   </label>
                   <div className="flex gap-2">
@@ -272,8 +272,8 @@ export default function ReturnRequestPage() {
                         onClick={() => setReplacementSize(s)}
                         className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider border transition-all ${
                           replacementSize === s
-                            ? "bg-white text-black border-white"
-                            : "bg-white/5 text-white/60 border-white/10 hover:border-white/30"
+                            ? "bg-black text-white border-black"
+                            : "bg-[#F5F5F5] text-black/60 border-black/10 hover:border-black/30"
                         }`}
                       >
                         {s}
@@ -285,13 +285,13 @@ export default function ReturnRequestPage() {
 
               {/* Conditional: Bank details for refund */}
               {action.includes("Refund") && (
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3">
-                  <h4 className="text-xs uppercase tracking-wider text-white/80 font-semibold">
+                <div className="p-4 rounded-xl bg-[#F5F5F5] border border-black/10 space-y-3">
+                  <h4 className="text-xs uppercase tracking-wider text-black/80 font-semibold">
                     Refund Disbursement Details
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] text-white/50 mb-1">
+                      <label className="block text-[11px] text-black/55 mb-1">
                         Bank or Wallet Name
                       </label>
                       <input
@@ -300,11 +300,11 @@ export default function ReturnRequestPage() {
                         value={bankName}
                         onChange={(e) => setBankName(e.target.value)}
                         placeholder="e.g. Meezan Bank, JazzCash, HBL"
-                        className="w-full bg-[#111] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white"
+                        className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-black"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-white/50 mb-1">
+                      <label className="block text-[11px] text-black/55 mb-1">
                         Account Title
                       </label>
                       <input
@@ -313,12 +313,12 @@ export default function ReturnRequestPage() {
                         value={accountTitle}
                         onChange={(e) => setAccountTitle(e.target.value)}
                         placeholder="e.g. Daniyal Khan"
-                        className="w-full bg-[#111] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white"
+                        className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-black"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-white/50 mb-1">
+                    <label className="block text-[11px] text-black/55 mb-1">
                       Account / IBAN Number
                     </label>
                     <input
@@ -327,7 +327,7 @@ export default function ReturnRequestPage() {
                       value={accountNumber}
                       onChange={(e) => setAccountNumber(e.target.value)}
                       placeholder="e.g. PK89MEZN0000000000000000"
-                      className="w-full bg-[#111] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white font-mono"
+                      className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-black font-mono"
                     />
                   </div>
                 </div>
@@ -337,7 +337,7 @@ export default function ReturnRequestPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-white text-black text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-neutral-200 transition-colors shadow-lg disabled:opacity-50"
+                className="w-full py-3.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-colors shadow-lg disabled:opacity-50"
               >
                 {loading ? "Submitting Ticket..." : "Submit Return & Exchange Request"}
               </button>
@@ -345,26 +345,26 @@ export default function ReturnRequestPage() {
           </div>
         ) : (
           /* Step 2: Success Confirmation */
-          <div className="bg-neutral-900/60 border border-white/10 p-8 text-center animate-fade-in">
-            <div className="w-16 h-16 bg-white/10 text-white flex items-center justify-center mx-auto mb-6">
-              <CheckCircle2 className="w-8 h-8 text-white" />
+          <div className="bg-[#F5F5F5] border border-black/10 p-8 text-center animate-fade-in">
+            <div className="w-16 h-16 bg-black/10 text-black flex items-center justify-center mx-auto mb-6">
+              <CheckCircle2 className="w-8 h-8 text-black" />
             </div>
 
-            <span className="text-xs uppercase tracking-widest text-neutral-400 font-medium block mb-2">
+            <span className="text-xs uppercase tracking-widest text-neutral-600 font-medium block mb-2">
               Request Registered Successfully
             </span>
-            <h2 className="text-2xl font-serif text-white mb-2">
+            <h2 className="text-2xl font-serif text-black mb-2">
               Return Ticket #{ticketResult?.ticketNumber}
             </h2>
-            <p className="text-xs text-neutral-400 max-w-md mx-auto mb-8 font-light">
+            <p className="text-xs text-neutral-600 max-w-md mx-auto mb-8 font-light">
               Your request for Order #{ticketResult?.orderNumber} has been logged in the atelier pipeline. Our concierge will review the details and dispatch our reverse courier service.
             </p>
 
-            <div className="p-4 bg-neutral-950 border border-white/10 max-w-md mx-auto text-left text-xs text-white/70 space-y-2 mb-8">
-              <div className="flex items-center gap-2 text-white font-semibold">
-                <ShieldCheck className="w-4 h-4 text-white" /> What Happens Next:
+            <div className="p-4 bg-[#F5F5F5] border border-black/10 max-w-md mx-auto text-left text-xs text-black/70 space-y-2 mb-8">
+              <div className="flex items-center gap-2 text-black font-semibold">
+                <ShieldCheck className="w-4 h-4 text-black" /> What Happens Next:
               </div>
-              <ul className="list-disc list-inside space-y-1 text-white/60">
+              <ul className="list-disc list-inside space-y-1 text-black/60">
                 <li>Courier rider will arrive with your replacement or reverse return packaging within 2-3 business days.</li>
                 <li>Please keep the garment in its original SPOGMAI dust cover with tags intact.</li>
                 <li>No courier return fee is charged to the patron.</li>
@@ -378,13 +378,13 @@ export default function ReturnRequestPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-white/10 text-white border border-white/20 text-xs font-semibold uppercase tracking-widest hover:bg-white hover:text-black transition-colors inline-flex items-center justify-center gap-2"
+                className="px-6 py-3 bg-black/10 text-black border border-black/20 text-xs font-semibold uppercase tracking-widest hover:bg-black hover:text-white transition-colors inline-flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" /> Message Concierge on WhatsApp
               </a>
               <Link
                 href="/shop"
-                className="px-6 py-3 bg-white text-black text-xs font-semibold uppercase tracking-widest hover:bg-neutral-200 transition-colors inline-flex items-center justify-center"
+                className="px-6 py-3 bg-black text-white text-xs font-semibold uppercase tracking-widest hover:bg-neutral-800 transition-colors inline-flex items-center justify-center"
               >
                 Return to Store
               </Link>

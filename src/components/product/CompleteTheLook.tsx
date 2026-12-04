@@ -35,17 +35,17 @@ export function CompleteTheLook({ currentProduct, allProducts }: CompleteTheLook
   };
 
   return (
-    <div className="mt-16 pt-12 border-t border-white/10">
+    <div className="mt-16 pt-12 border-t border-black/10">
       <div className="flex items-center gap-2 mb-2">
-        <Sparkles className="w-3.5 h-3.5 text-white/80" />
-        <span className="text-[11px] uppercase tracking-widest text-neutral-400 font-medium">
+        <Sparkles className="w-3.5 h-3.5 text-black/80" />
+        <span className="text-[11px] uppercase tracking-widest text-neutral-600 font-medium">
           Curated Ensemble
         </span>
       </div>
-      <h3 className="text-xl sm:text-2xl font-serif text-white tracking-wide mb-2">
+      <h3 className="text-xl sm:text-2xl font-serif text-black tracking-wide mb-2">
         Complete The Look
       </h3>
-      <p className="text-xs text-neutral-400 mb-6 font-light">
+      <p className="text-xs text-neutral-600 mb-6 font-light">
         Our creative director recommends pairing this piece with complementary atelier cuts for an authoritative presence.
       </p>
 
@@ -55,9 +55,9 @@ export function CompleteTheLook({ currentProduct, allProducts }: CompleteTheLook
           return (
             <div
               key={item.id}
-              className="group bg-neutral-900/50 border border-white/10 p-4 flex gap-4 items-center hover:border-white/20 transition-all"
+              className="group bg-[#F5F5F5] border border-black/10 p-4 flex gap-4 items-center hover:border-black/25 transition-all"
             >
-              <div className="relative w-20 h-24 overflow-hidden bg-neutral-900 flex-shrink-0">
+              <div className="relative w-20 h-24 overflow-hidden bg-neutral-200 flex-shrink-0">
                 <Image
                   src={item.images[0] || ""}
                   alt={item.name}
@@ -67,16 +67,16 @@ export function CompleteTheLook({ currentProduct, allProducts }: CompleteTheLook
               </div>
 
               <div className="flex-1 min-w-0">
-                <span className="text-[10px] uppercase tracking-widest text-white/50 block truncate">
+                <span className="text-[10px] uppercase tracking-widest text-black/50 block truncate">
                   {item.category}
                 </span>
                 <Link
                   href={`/product/${item.id}`}
-                  className="text-sm font-serif text-white hover:text-neutral-300 transition-colors block truncate"
+                  className="text-sm font-serif text-black hover:text-neutral-600 transition-colors block truncate"
                 >
                   {item.name}
                 </Link>
-                <div className="text-xs text-white/90 font-medium mt-1">
+                <div className="text-xs text-black/90 font-medium mt-1">
                   {formatPKR(item.price)}
                 </div>
 
@@ -85,8 +85,8 @@ export function CompleteTheLook({ currentProduct, allProducts }: CompleteTheLook
                   disabled={isAdded}
                   className={`mt-2.5 px-3 py-1.5 text-xs font-medium uppercase tracking-widest flex items-center gap-1.5 transition-all ${
                     isAdded
-                      ? "bg-white/20 text-white border border-white/30"
-                      : "bg-white text-black hover:bg-neutral-200"
+                      ? "bg-black/10 text-black border border-black/30"
+                      : "bg-black text-white hover:bg-neutral-800"
                   }`}
                 >
                   {isAdded ? (

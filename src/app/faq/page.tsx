@@ -64,16 +64,16 @@ export default function FAQPage() {
   );
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white pb-24">
+    <div className="bg-white min-h-screen text-black pb-24">
       {/* Header */}
-      <div className="border-b border-white/10 bg-black/40 py-16 text-center space-y-3">
-        <span className="text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-mono">
+      <div className="border-b border-black/10 bg-[#F5F5F5] py-16 text-center space-y-3">
+        <span className="text-[11px] uppercase tracking-[0.3em] text-neutral-600 font-mono">
           Gentlemen's Client Care
         </span>
         <h1 className="text-4xl sm:text-6xl font-serif font-bold uppercase tracking-tight">
           Frequently Asked Questions
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto">
+        <p className="text-xs sm:text-sm text-neutral-600 max-w-lg mx-auto">
           Clear answers regarding Cash on Delivery, men's sizing, bespoke measurements, and nationwide express shipping.
         </p>
       </div>
@@ -87,8 +87,8 @@ export default function FAQPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium transition-all whitespace-nowrap ${
                 selectedCategory === cat
-                  ? "bg-white text-black font-semibold shadow-md"
-                  : "bg-white/5 border border-white/10 text-neutral-300 hover:text-white"
+                  ? "bg-black text-white font-semibold shadow-md"
+                  : "bg-[#F5F5F5] border border-black/10 text-neutral-700 hover:text-black"
               }`}
             >
               {cat}
@@ -103,20 +103,20 @@ export default function FAQPage() {
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-white/5 border border-white/10 overflow-hidden transition-all hover:border-white/25"
+                className="rounded-2xl bg-[#F5F5F5] border border-black/10 overflow-hidden transition-all hover:border-black/25"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-serif text-base sm:text-lg text-white"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-serif text-base sm:text-lg text-black"
                 >
                   <span>{faq.question}</span>
-                  <div className="p-1 rounded-full bg-white/5 border border-white/10 text-neutral-400 flex-shrink-0">
+                  <div className="p-1 rounded-full bg-[#F5F5F5] border border-black/10 text-neutral-600 flex-shrink-0">
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-white/5 animate-fade-in font-light">
+                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-neutral-700 leading-relaxed border-t border-black/10 animate-fade-in font-light">
                     {faq.answer}
                   </div>
                 )}
@@ -126,16 +126,16 @@ export default function FAQPage() {
         </div>
 
         {/* Still Have Questions CTA */}
-        <div className="mt-16 p-8 bg-neutral-900 border border-white/10 text-center space-y-4">
-          <h3 className="text-xl font-serif font-semibold text-white">Have a Bespoke Measurement Question?</h3>
-          <p className="text-xs text-neutral-400 max-w-md mx-auto">
+        <div className="mt-16 p-8 bg-[#F5F5F5] border border-black/10 text-center space-y-4">
+          <h3 className="text-xl font-serif font-semibold text-black">Have a Bespoke Measurement Question?</h3>
+          <p className="text-xs text-neutral-600 max-w-md mx-auto">
             Our master tailor is active daily on WhatsApp (+92 370 0349146) to advise on fitting, event dates, and fabric selections.
           </p>
           <a
             href="https://wa.me/923700349146"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-neutral-200 text-black font-semibold text-xs uppercase tracking-widest transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-black hover:bg-neutral-800 text-white font-semibold text-xs uppercase tracking-widest transition-all"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Chat on WhatsApp (+92 370 0349146)</span>

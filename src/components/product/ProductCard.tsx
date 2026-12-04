@@ -31,12 +31,12 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
   return (
     <div
-      className="group relative flex flex-col bg-[#080808] border border-white/10 overflow-hidden hover:border-white/30 transition-all duration-300"
+      className="group relative flex flex-col bg-white border border-black/10 overflow-hidden hover:border-black/35 transition-all duration-300"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <Link href={`/product/${product.id}`} className="relative aspect-[4/5] w-full overflow-hidden bg-[#111111] block">
+      <Link href={`/product/${product.id}`} className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100 block">
         {/* Primary Image */}
         <Image
           src={product.images[0]}
@@ -159,31 +159,31 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       {/* Info Section */}
       <div className="p-4 flex flex-col justify-between flex-1 space-y-2">
         <div>
-          <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 block mb-1">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 block mb-1">
             {product.category}
           </span>
 
           <Link href={`/product/${product.id}`}>
-            <h3 className="text-sm font-serif font-normal text-white group-hover:text-neutral-300 transition-colors line-clamp-1">
+            <h3 className="text-sm font-serif font-normal text-black group-hover:text-neutral-600 transition-colors line-clamp-1">
               {product.name}
             </h3>
           </Link>
-          <p className="text-[11px] text-neutral-400 line-clamp-1 mt-0.5">{product.subtitle}</p>
+          <p className="text-[11px] text-neutral-600 line-clamp-1 mt-0.5">{product.subtitle}</p>
         </div>
 
-        <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+        <div className="pt-2 border-t border-black/10 flex items-center justify-between">
           <div className="flex items-baseline gap-2">
-            <span className="text-sm font-mono font-medium text-white">
+            <span className="text-sm font-mono font-medium text-black">
               {formatPKR(product.price)}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="text-xs text-neutral-500 line-through">
+              <span className="text-xs text-neutral-400 line-through">
                 {formatPKR(product.originalPrice)}
               </span>
             )}
           </div>
 
-          <span className="text-[9px] uppercase tracking-[0.2em] text-neutral-400">
+          <span className="text-[9px] uppercase tracking-[0.2em] text-neutral-500">
             COD Available
           </span>
         </div>

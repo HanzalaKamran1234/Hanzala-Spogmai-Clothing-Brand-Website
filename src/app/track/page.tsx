@@ -52,19 +52,19 @@ export default function OrderTrackingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-white text-black selection:bg-white selection:text-black">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
         {/* Header */}
         <div className="text-center max-w-xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 text-xs uppercase tracking-widest text-white mb-4">
-            <PackageCheck className="w-3.5 h-3.5 text-white" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F5F5F5] border border-black/10 text-xs uppercase tracking-widest text-black mb-4">
+            <PackageCheck className="w-3.5 h-3.5 text-black" />
             Atelier Dispatch & Logistics
           </div>
-          <h1 className="text-3xl sm:text-4xl font-serif tracking-wide text-white mb-3">
+          <h1 className="text-3xl sm:text-4xl font-serif tracking-wide text-black mb-3">
             Track Your SPOGMAI Order
           </h1>
-          <p className="text-neutral-400 text-xs sm:text-sm font-light">
-            Enter your 6-digit Order Reference (e.g. <span className="text-white font-mono">SPOG-784210</span>) or your registered Pakistani Mobile Number.
+          <p className="text-neutral-600 text-xs sm:text-sm font-light">
+            Enter your 6-digit Order Reference (e.g. <span className="text-black font-mono">SPOG-784210</span>) or your registered Pakistani Mobile Number.
           </p>
         </div>
 
@@ -76,13 +76,13 @@ export default function OrderTrackingPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. SPOG-784210 or 0300 1234567"
-              className="w-full bg-neutral-900 border border-white/15 py-4 pl-12 pr-28 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors"
+              className="w-full bg-[#F5F5F5] border border-black/15 py-4 pl-12 pr-28 text-sm text-black placeholder-black/40 focus:outline-none focus:border-black transition-colors"
             />
-            <Search className="absolute left-4 w-5 h-5 text-white/40" />
+            <Search className="absolute left-4 w-5 h-5 text-black/50" />
             <button
               type="submit"
               disabled={loading}
-              className="absolute right-2 px-5 py-2.5 bg-white text-black text-xs font-semibold uppercase tracking-widest hover:bg-neutral-200 transition-colors disabled:opacity-50"
+              className="absolute right-2 px-5 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-widest hover:bg-neutral-800 transition-colors disabled:opacity-50"
             >
               {loading ? "Locating..." : "Track"}
             </button>
@@ -91,8 +91,8 @@ export default function OrderTrackingPage() {
 
         {/* Error message */}
         {error && (
-          <div className="max-w-xl mx-auto p-4 bg-neutral-900 border border-white/20 text-white text-xs flex items-center gap-3 mb-8">
-            <AlertCircle className="w-5 h-5 flex-shrink-0 text-white" />
+          <div className="max-w-xl mx-auto p-4 bg-[#F5F5F5] border border-black/20 text-black text-xs flex items-center gap-3 mb-8">
+            <AlertCircle className="w-5 h-5 flex-shrink-0 text-black" />
             <div>{error}</div>
           </div>
         )}
@@ -103,26 +103,26 @@ export default function OrderTrackingPage() {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="bg-neutral-900/60 border border-white/10 p-6 sm:p-8"
+                className="bg-[#F5F5F5] border border-black/10 p-6 sm:p-8"
               >
                 {/* Order Top Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/10">
                   <div>
                     <div className="flex items-center gap-3">
-                      <h2 className="text-xl font-serif text-white tracking-wide font-mono">
+                      <h2 className="text-xl font-serif text-black tracking-wide font-mono">
                         #{order.orderNumber}
                       </h2>
                       <span className={`px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-widest ${
                         order.status === "Delivered"
-                          ? "bg-white text-black font-semibold"
+                          ? "bg-black text-white font-semibold"
                           : order.status === "Cancelled"
-                          ? "bg-neutral-800 text-neutral-400 border border-white/10"
-                          : "bg-white/10 text-white border border-white/20"
+                          ? "bg-neutral-800 text-neutral-600 border border-black/10"
+                          : "bg-black/10 text-black border border-black/20"
                       }`}>
                         {order.status}
                       </span>
                     </div>
-                    <p className="text-xs text-white/40 mt-1">
+                    <p className="text-xs text-black/50 mt-1">
                       Placed on {new Date(order.createdAt).toLocaleDateString("en-PK", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
                   </div>
@@ -134,7 +134,7 @@ export default function OrderTrackingPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 bg-white/10 border border-white/20 text-white hover:bg-white hover:text-black text-xs font-medium uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 bg-black/10 border border-black/20 text-black hover:bg-black hover:text-white text-xs font-medium uppercase tracking-wider transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Inquire with Concierge on WhatsApp
@@ -143,7 +143,7 @@ export default function OrderTrackingPage() {
 
                 {/* Milestone Stepper */}
                 <div className="py-8">
-                  <h3 className="text-xs uppercase tracking-widest text-white/50 mb-6 font-semibold">
+                  <h3 className="text-xs uppercase tracking-widest text-black/55 mb-6 font-semibold">
                     Delivery Progress & Milestones
                   </h3>
                   <div className="relative">
@@ -181,16 +181,16 @@ export default function OrderTrackingPage() {
                           key={idx}
                           className={`p-4 border transition-all ${
                             step.done
-                              ? "bg-white/10 border-white/20 text-white"
-                              : "bg-neutral-900 border-white/5 text-white/40"
+                              ? "bg-black/10 border-black/20 text-black"
+                              : "bg-[#F5F5F5] border-black/10 text-black/50"
                           }`}
                         >
                           <div className="flex items-center justify-between mb-2">
-                            <step.icon className={`w-5 h-5 ${step.done ? "text-white" : "text-white/30"}`} />
-                            <span className="text-[10px] font-mono text-white/30">0{idx + 1}</span>
+                            <step.icon className={`w-5 h-5 ${step.done ? "text-black" : "text-black/40"}`} />
+                            <span className="text-[10px] font-mono text-black/40">0{idx + 1}</span>
                           </div>
-                          <div className="text-xs font-semibold text-white mb-0.5">{step.title}</div>
-                          <div className="text-[10px] text-white/50 leading-tight">{step.desc}</div>
+                          <div className="text-xs font-semibold text-black mb-0.5">{step.title}</div>
+                          <div className="text-[10px] text-black/55 leading-tight">{step.desc}</div>
                         </div>
                       ))}
                     </div>
@@ -199,14 +199,14 @@ export default function OrderTrackingPage() {
 
                 {/* Courier info card if available */}
                 {order.courierInfo && (
-                  <div className="p-4 bg-neutral-900 border border-white/20 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div className="p-4 bg-[#F5F5F5] border border-black/20 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <Truck className="w-5 h-5 text-white" />
+                      <Truck className="w-5 h-5 text-black" />
                       <div>
-                        <div className="text-xs text-white font-medium">
-                          Active Courier Consignment: <strong className="text-white">{order.courierInfo.courierName} Logistics</strong>
+                        <div className="text-xs text-black font-medium">
+                          Active Courier Consignment: <strong className="text-black">{order.courierInfo.courierName} Logistics</strong>
                         </div>
-                        <div className="text-[11px] text-white/60">
+                        <div className="text-[11px] text-black/60">
                           Tracking CN: <span className="font-mono">{order.courierInfo.trackingNumber}</span>
                         </div>
                       </div>
@@ -215,7 +215,7 @@ export default function OrderTrackingPage() {
                       href={order.courierInfo.trackingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-white text-black text-xs font-semibold uppercase tracking-widest hover:bg-neutral-200 transition-colors inline-flex items-center gap-1.5"
+                      className="px-4 py-2 bg-black text-white text-xs font-semibold uppercase tracking-widest hover:bg-neutral-800 transition-colors inline-flex items-center gap-1.5"
                     >
                       Live Courier Portal <ArrowRight className="w-3.5 h-3.5" />
                     </a>
@@ -223,15 +223,15 @@ export default function OrderTrackingPage() {
                 )}
 
                 {/* Ordered Items */}
-                <div className="border-t border-white/10 pt-6">
-                  <h3 className="text-xs uppercase tracking-widest text-white/50 mb-4 font-semibold">
+                <div className="border-t border-black/10 pt-6">
+                  <h3 className="text-xs uppercase tracking-widest text-black/55 mb-4 font-semibold">
                     Garments in this Shipment ({order.items.length})
                   </h3>
-                  <div className="divide-y divide-white/5">
+                  <div className="divide-y divide-black/10">
                     {order.items.map((it, idx) => (
                       <div key={idx} className="py-3 flex items-center justify-between gap-4">
                         <div className="flex items-center gap-3">
-                          <div className="relative w-12 h-14 overflow-hidden bg-neutral-900 flex-shrink-0">
+                          <div className="relative w-12 h-14 overflow-hidden bg-[#F5F5F5] flex-shrink-0">
                             <Image
                               src={it.productImage || "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=200"}
                               alt={it.productName}
@@ -240,13 +240,13 @@ export default function OrderTrackingPage() {
                             />
                           </div>
                           <div>
-                            <div className="text-xs font-medium text-white">{it.productName}</div>
-                            <div className="text-[11px] text-white/50">
-                              Size: <strong className="text-white/80">{it.size}</strong> • Qty: {it.quantity}
+                            <div className="text-xs font-medium text-black">{it.productName}</div>
+                            <div className="text-[11px] text-black/55">
+                              Size: <strong className="text-black/80">{it.size}</strong> • Qty: {it.quantity}
                             </div>
                           </div>
                         </div>
-                        <div className="text-xs font-mono text-white/90">
+                        <div className="text-xs font-mono text-black/90">
                           PKR {(it.price * it.quantity).toLocaleString()}
                         </div>
                       </div>
@@ -254,14 +254,14 @@ export default function OrderTrackingPage() {
                   </div>
 
                   {/* Summary Footer */}
-                  <div className="border-t border-white/10 pt-4 mt-4 flex flex-col sm:flex-row justify-between text-xs text-white/60 gap-4">
+                  <div className="border-t border-black/10 pt-4 mt-4 flex flex-col sm:flex-row justify-between text-xs text-black/60 gap-4">
                     <div>
-                      <span className="text-white/40 block">Delivery Destination:</span>
-                      <span className="text-white">{order.shippingAddress}, {order.city}</span>
+                      <span className="text-black/50 block">Delivery Destination:</span>
+                      <span className="text-black">{order.shippingAddress}, {order.city}</span>
                     </div>
                     <div className="text-right">
-                      <span className="text-white/40 block">Total Due upon Courier Delivery (COD):</span>
-                      <span className="text-base font-semibold text-white font-mono">
+                      <span className="text-black/50 block">Total Due upon Courier Delivery (COD):</span>
+                      <span className="text-base font-semibold text-black font-mono">
                         PKR {order.total.toLocaleString()}
                       </span>
                     </div>
@@ -273,9 +273,9 @@ export default function OrderTrackingPage() {
         )}
 
         {/* Quick Return Assistance */}
-        <div className="mt-16 text-center border-t border-white/10 pt-8 text-xs text-neutral-400">
+        <div className="mt-16 text-center border-t border-black/10 pt-8 text-xs text-neutral-600">
           <span>Need to exchange your size or request an adjustment?</span>{" "}
-          <Link href="/returns/request" className="text-white hover:underline font-medium">
+          <Link href="/returns/request" className="text-black hover:underline font-medium">
             Open Return & Exchange Portal →
           </Link>
         </div>

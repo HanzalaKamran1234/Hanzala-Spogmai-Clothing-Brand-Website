@@ -54,8 +54,8 @@ function NavbarContent() {
     <nav
       className={`w-full transition-all duration-300 ${
         isScrolled
-          ? "bg-[#080808]/95 backdrop-blur-md py-3.5 border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.85)]"
-          : "bg-black/40 backdrop-blur-sm py-4 border-b border-white/5"
+          ? "bg-white/95 backdrop-blur-md py-3.5 border-b border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
+          : "bg-white/90 backdrop-blur-sm py-4 border-b border-black/10"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -66,7 +66,7 @@ function NavbarContent() {
             className="block py-1 focus:outline-none"
             aria-label="SPOGMAI Homepage"
           >
-            <span className="text-xl sm:text-2xl font-serif font-bold tracking-[0.28em] uppercase text-white hover:text-neutral-200 transition-colors">
+            <span className="text-xl sm:text-2xl font-serif font-bold tracking-[0.28em] uppercase text-black hover:text-neutral-600 transition-colors">
               SPOGMAI
             </span>
           </Link>
@@ -82,13 +82,13 @@ function NavbarContent() {
                 href={item.href}
                 className={`relative py-1.5 text-xs uppercase tracking-[0.18em] whitespace-nowrap transition-all duration-200 ${
                   active
-                    ? "text-white font-medium"
-                    : "text-neutral-400 hover:text-white"
+                    ? "text-black font-medium"
+                    : "text-neutral-500 hover:text-black"
                 }`}
               >
                 <span>{item.name}</span>
                 {active && (
-                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-white transition-all" />
+                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-black transition-all" />
                 )}
               </Link>
             );
@@ -100,7 +100,7 @@ function NavbarContent() {
           {/* Search */}
           <button
             onClick={() => setIsSearchOpen(true)}
-            className="text-neutral-300 hover:text-white p-1.5 transition-colors"
+            className="text-neutral-700 hover:text-black p-1.5 transition-colors"
             aria-label="Search catalog"
             title="Search"
           >
@@ -110,7 +110,7 @@ function NavbarContent() {
           {/* Customer Account */}
           <Link
             href="/account"
-            className="text-neutral-300 hover:text-white p-1.5 transition-colors"
+            className="text-neutral-700 hover:text-black p-1.5 transition-colors"
             aria-label="Account"
             title="My Account"
           >
@@ -120,13 +120,13 @@ function NavbarContent() {
           {/* Wishlist */}
           <Link
             href="/wishlist"
-            className="relative text-neutral-300 hover:text-white p-1.5 transition-colors"
+            className="relative text-neutral-700 hover:text-black p-1.5 transition-colors"
             aria-label="Wishlist"
             title="Saved Wishlist"
           >
             <Heart className="w-4 h-4" />
             {wishlist.length > 0 && (
-              <span className="absolute 0 top-0.5 right-0.5 w-3.5 h-3.5 bg-white text-black text-[9px] font-bold flex items-center justify-center">
+              <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-black text-white text-[9px] font-bold flex items-center justify-center">
                 {wishlist.length}
               </span>
             )}
@@ -135,13 +135,13 @@ function NavbarContent() {
           {/* Cart Bag */}
           <button
             onClick={() => setIsCartOpen(true)}
-            className="relative text-neutral-300 hover:text-white p-1.5 transition-colors"
+            className="relative text-neutral-700 hover:text-black p-1.5 transition-colors"
             aria-label="Shopping Bag"
             title="Shopping Bag"
           >
             <ShoppingBag className="w-4 h-4" />
             {cartCount > 0 && (
-              <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-white text-black text-[9px] font-bold flex items-center justify-center">
+              <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-black text-white text-[9px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             )}
@@ -150,7 +150,7 @@ function NavbarContent() {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-white p-1.5 hover:text-neutral-300 focus:outline-none"
+            className="lg:hidden text-black p-1.5 hover:text-neutral-600 focus:outline-none"
             aria-label="Toggle Mobile Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -160,7 +160,7 @@ function NavbarContent() {
 
       {/* MOBILE HEADER MENU */}
       {mobileMenuOpen && (
-        <div className="lg:hidden w-full bg-[#080808]/98 backdrop-blur-2xl border-b border-white/10 px-6 py-6 animate-fade-in shadow-2xl">
+        <div className="lg:hidden w-full bg-white/98 backdrop-blur-2xl border-b border-black/10 px-6 py-6 animate-fade-in shadow-2xl">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const active = isLinkActive(link.href);
@@ -169,23 +169,23 @@ function NavbarContent() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm uppercase tracking-[0.2em] py-3 border-b border-white/5 flex items-center justify-between transition-colors ${
-                    active ? "text-white font-semibold" : "text-neutral-400 hover:text-white"
+                  className={`text-sm uppercase tracking-[0.2em] py-3 border-b border-black/5 flex items-center justify-between transition-colors ${
+                    active ? "text-black font-semibold" : "text-neutral-500 hover:text-black"
                   }`}
                 >
                   <span>{link.name}</span>
                   {active && (
-                    <span className="w-2 h-2 bg-white flex-shrink-0" />
+                    <span className="w-2 h-2 bg-black flex-shrink-0" />
                   )}
                 </Link>
               );
             })}
 
-            <div className="pt-4 flex items-center justify-between text-xs uppercase tracking-widest text-neutral-400">
+            <div className="pt-4 flex items-center justify-between text-xs uppercase tracking-widest text-neutral-600">
               <Link
                 href="/account"
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-white flex items-center gap-2 py-2"
+                className="hover:text-black flex items-center gap-2 py-2"
               >
                 <User className="w-4 h-4" />
                 <span>My Account</span>
@@ -193,7 +193,7 @@ function NavbarContent() {
               <Link
                 href="/cart"
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-white flex items-center gap-2 py-2"
+                className="hover:text-black flex items-center gap-2 py-2"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Bag ({cartCount})</span>
@@ -210,24 +210,24 @@ export function Navbar() {
   return (
     <Suspense
       fallback={
-        <nav className="w-full bg-[#080808]/95 backdrop-blur-md py-4 border-b border-white/5">
+        <nav className="w-full bg-white/95 backdrop-blur-md py-4 border-b border-black/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
             <div className="flex-shrink-0">
               <Link href="/" className="block py-1 focus:outline-none" aria-label="SPOGMAI Homepage">
-                <span className="text-xl sm:text-2xl font-serif font-bold tracking-[0.28em] uppercase text-white">
+                <span className="text-xl sm:text-2xl font-serif font-bold tracking-[0.28em] uppercase text-black">
                   SPOGMAI
                 </span>
               </Link>
             </div>
             <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">Shop</span>
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">Collections</span>
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">Traditional</span>
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">Formal Wear</span>
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">Size Guide</span>
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">Track Order</span>
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">About</span>
-              <span className="text-xs uppercase tracking-[0.18em] text-neutral-400">Contact</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">Shop</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">Collections</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">Traditional</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">Formal Wear</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">Size Guide</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">Track Order</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">About</span>
+              <span className="text-xs uppercase tracking-[0.18em] text-neutral-500">Contact</span>
             </div>
             <div className="w-20" />
           </div>

@@ -51,40 +51,40 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="relative w-full max-w-2xl bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#F5F5F5] backdrop-blur-md">
+      <div className="relative w-full max-w-2xl bg-white border border-black/10 rounded-2xl shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-white/50 hover:text-white rounded-full hover:bg-white/5 transition-colors"
+          className="absolute top-5 right-5 p-2 text-black/55 hover:text-black rounded-full hover:bg-[#F5F5F5] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-white/5 border border-white/10 flex items-center justify-center text-white">
-            <Ruler className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 bg-[#F5F5F5] border border-black/10 flex items-center justify-center text-black">
+            <Ruler className="w-5 h-5 text-black" />
           </div>
           <div>
-            <h2 className="text-xl font-serif tracking-wide text-white">
+            <h2 className="text-xl font-serif tracking-wide text-black">
               Sartorial Measurement & Size Guide
             </h2>
-            <p className="text-xs text-white/50 tracking-widest uppercase">
+            <p className="text-xs text-black/55 tracking-widest uppercase">
               Bespoke Proportions for Men ({category})
             </p>
           </div>
         </div>
 
         {/* Tab switch */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <div className="flex items-center justify-between border-b border-black/10 pb-4 mb-6">
           <div className="flex gap-2">
             <button
               onClick={() => setActiveTab("chart")}
               className={`px-4 py-1.5 text-xs font-medium uppercase tracking-widest transition-all ${
                 activeTab === "chart"
-                  ? "bg-white text-black font-semibold"
-                  : "text-white/60 hover:text-white hover:bg-white/5"
+                  ? "bg-black text-white font-semibold"
+                  : "text-black/60 hover:text-black hover:bg-[#F5F5F5]"
               }`}
             >
               Size Charts
@@ -93,21 +93,21 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
               onClick={() => setActiveTab("calculator")}
               className={`px-4 py-1.5 text-xs font-medium uppercase tracking-widest flex items-center gap-1.5 transition-all ${
                 activeTab === "calculator"
-                  ? "bg-white text-black font-semibold"
-                  : "text-white/60 hover:text-white hover:bg-white/5"
+                  ? "bg-black text-white font-semibold"
+                  : "text-black/60 hover:text-black hover:bg-[#F5F5F5]"
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-white" />
+              <Sparkles className="w-3.5 h-3.5 text-black" />
               Fit Recommender
             </button>
           </div>
 
           {activeTab === "chart" && (
-            <div className="flex items-center bg-white/5 border border-white/10 rounded-lg p-0.5 text-xs">
+            <div className="flex items-center bg-[#F5F5F5] border border-black/10 rounded-lg p-0.5 text-xs">
               <button
                 onClick={() => setUnit("in")}
                 className={`px-2.5 py-1 rounded ${
-                  unit === "in" ? "bg-white/20 text-white font-medium" : "text-white/40 hover:text-white"
+                  unit === "in" ? "bg-white/20 text-black font-medium" : "text-black/50 hover:text-black"
                 }`}
               >
                 Inches
@@ -115,7 +115,7 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
               <button
                 onClick={() => setUnit("cm")}
                 className={`px-2.5 py-1 rounded ${
-                  unit === "cm" ? "bg-white/20 text-white font-medium" : "text-white/40 hover:text-white"
+                  unit === "cm" ? "bg-white/20 text-black font-medium" : "text-black/50 hover:text-black"
                 }`}
               >
                 Centimeters
@@ -130,7 +130,7 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 text-white/50 uppercase tracking-wider">
+                  <tr className="border-b border-black/10 text-black/55 uppercase tracking-wider">
                     <th className="py-3 px-3">Size</th>
                     <th className="py-3 px-3">Chest</th>
                     <th className="py-3 px-3">Shoulder</th>
@@ -139,41 +139,41 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
                     <th className="py-3 px-3">Length</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-white/80">
-                  <tr className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-3 font-semibold text-white">S (38R)</td>
+                <tbody className="divide-y divide-black/10 text-black/80">
+                  <tr className="hover:bg-[#F5F5F5]">
+                    <td className="py-3 px-3 font-semibold text-black">S (38R)</td>
                     <td className="py-3 px-3">{toUnit(38)}</td>
                     <td className="py-3 px-3">{toUnit(17.5)}</td>
                     <td className="py-3 px-3">{toUnit(24.5)}</td>
                     <td className="py-3 px-3">{toUnit(32)}</td>
                     <td className="py-3 px-3">{toUnit(29)}</td>
                   </tr>
-                  <tr className="hover:bg-white/[0.02] bg-white/[0.01]">
-                    <td className="py-3 px-3 font-semibold text-white">M (40R)</td>
+                  <tr className="hover:bg-[#F5F5F5] bg-[#F5F5F5]">
+                    <td className="py-3 px-3 font-semibold text-black">M (40R)</td>
                     <td className="py-3 px-3">{toUnit(40)}</td>
                     <td className="py-3 px-3">{toUnit(18.25)}</td>
                     <td className="py-3 px-3">{toUnit(25)}</td>
                     <td className="py-3 px-3">{toUnit(34)}</td>
                     <td className="py-3 px-3">{toUnit(30)}</td>
                   </tr>
-                  <tr className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-3 font-semibold text-white">L (42R)</td>
+                  <tr className="hover:bg-[#F5F5F5]">
+                    <td className="py-3 px-3 font-semibold text-black">L (42R)</td>
                     <td className="py-3 px-3">{toUnit(42)}</td>
                     <td className="py-3 px-3">{toUnit(19)}</td>
                     <td className="py-3 px-3">{toUnit(25.5)}</td>
                     <td className="py-3 px-3">{toUnit(36)}</td>
                     <td className="py-3 px-3">{toUnit(31)}</td>
                   </tr>
-                  <tr className="hover:bg-white/[0.02] bg-white/[0.01]">
-                    <td className="py-3 px-3 font-semibold text-white">XL (44R)</td>
+                  <tr className="hover:bg-[#F5F5F5] bg-[#F5F5F5]">
+                    <td className="py-3 px-3 font-semibold text-black">XL (44R)</td>
                     <td className="py-3 px-3">{toUnit(44)}</td>
                     <td className="py-3 px-3">{toUnit(19.75)}</td>
                     <td className="py-3 px-3">{toUnit(26)}</td>
                     <td className="py-3 px-3">{toUnit(38)}</td>
                     <td className="py-3 px-3">{toUnit(31.5)}</td>
                   </tr>
-                  <tr className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-3 font-semibold text-white">XXL (46R)</td>
+                  <tr className="hover:bg-[#F5F5F5]">
+                    <td className="py-3 px-3 font-semibold text-black">XXL (46R)</td>
                     <td className="py-3 px-3">{toUnit(46)}</td>
                     <td className="py-3 px-3">{toUnit(20.5)}</td>
                     <td className="py-3 px-3">{toUnit(26.5)}</td>
@@ -185,14 +185,14 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
             </div>
 
             {/* Measuring Advice */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-xs text-white/70 space-y-2">
-              <p className="font-semibold text-white uppercase tracking-wider text-[11px]">
+            <div className="bg-[#F5F5F5] border border-black/10 rounded-xl p-4 text-xs text-black/70 space-y-2">
+              <p className="font-semibold text-black uppercase tracking-wider text-[11px]">
                 How to Measure Your Body:
               </p>
-              <ul className="list-disc list-inside space-y-1 text-white/60">
-                <li><strong className="text-white">Chest:</strong> Measure around the fullest part of your chest, keeping tape horizontal under arms.</li>
-                <li><strong className="text-white">Shoulder:</strong> Measure from the edge of the left shoulder bone across the back to the edge of the right.</li>
-                <li><strong className="text-white">Waist:</strong> Measure around your natural waistline where your trousers normally sit.</li>
+              <ul className="list-disc list-inside space-y-1 text-black/60">
+                <li><strong className="text-black">Chest:</strong> Measure around the fullest part of your chest, keeping tape horizontal under arms.</li>
+                <li><strong className="text-black">Shoulder:</strong> Measure from the edge of the left shoulder bone across the back to the edge of the right.</li>
+                <li><strong className="text-black">Waist:</strong> Measure around your natural waistline where your trousers normally sit.</li>
               </ul>
             </div>
           </div>
@@ -201,13 +201,13 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
         {/* Tab 2: Fit Recommender Calculator */}
         {activeTab === "calculator" && (
           <form onSubmit={handleCalculate} className="space-y-5">
-            <p className="text-xs text-white/60">
+            <p className="text-xs text-black/60">
               Enter your physical dimensions and preferred drape. Our bespoke atelier algorithm will recommend the ideal SPOGMAI size.
             </p>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                   Height
                 </label>
                 <div className="flex gap-2">
@@ -218,11 +218,11 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
                       max="7"
                       value={heightFeet}
                       onChange={(e) => setHeightFeet(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-white"
+                      className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black"
                       placeholder="Feet"
                       required
                     />
-                    <span className="absolute right-3 top-2.5 text-xs text-white/40">ft</span>
+                    <span className="absolute right-3 top-2.5 text-xs text-black/50">ft</span>
                   </div>
                   <div className="relative flex-1">
                     <input
@@ -231,17 +231,17 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
                       max="11"
                       value={heightInches}
                       onChange={(e) => setHeightInches(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-white"
+                      className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black"
                       placeholder="Inches"
                       required
                     />
-                    <span className="absolute right-3 top-2.5 text-xs text-white/40">in</span>
+                    <span className="absolute right-3 top-2.5 text-xs text-black/50">in</span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-white/50 mb-1.5">
+                <label className="block text-xs uppercase tracking-wider text-black/55 mb-1.5">
                   Weight (Kg)
                 </label>
                 <div className="relative">
@@ -251,17 +251,17 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
                     max="160"
                     value={weightKg}
                     onChange={(e) => setWeightKg(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-white"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black"
                     placeholder="e.g. 75"
                     required
                   />
-                  <span className="absolute right-3 top-2.5 text-xs text-white/40">kg</span>
+                  <span className="absolute right-3 top-2.5 text-xs text-black/50">kg</span>
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-white/50 mb-2">
+              <label className="block text-xs uppercase tracking-wider text-black/55 mb-2">
                 Drape & Fit Preference
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -276,12 +276,12 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
                     onClick={() => setFitPreference(item.id as any)}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       fitPreference === item.id
-                        ? "border-white bg-white/10 text-white"
-                        : "border-white/10 bg-white/5 text-white/60 hover:border-white/30"
+                        ? "border-black bg-black/10 text-black"
+                        : "border-black/10 bg-[#F5F5F5] text-black/60 hover:border-black/30"
                     }`}
                   >
-                    <div className="text-xs font-semibold text-white mb-0.5">{item.label}</div>
-                    <div className="text-[10px] text-white/50">{item.desc}</div>
+                    <div className="text-xs font-semibold text-black mb-0.5">{item.label}</div>
+                    <div className="text-[10px] text-black/55">{item.desc}</div>
                   </button>
                 ))}
               </div>
@@ -289,28 +289,28 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
 
             <button
               type="submit"
-              className="w-full py-3 bg-white text-black text-xs font-semibold uppercase tracking-widest hover:bg-neutral-200 transition-colors"
+              className="w-full py-3 bg-black text-white text-xs font-semibold uppercase tracking-widest hover:bg-neutral-800 transition-colors"
             >
               Calculate Recommended Size
             </button>
 
             {calculatedSize && (
-              <div className="p-4 bg-neutral-900 border border-white/20 flex items-center justify-between animate-fade-in">
+              <div className="p-4 bg-[#F5F5F5] border border-black/20 flex items-center justify-between animate-fade-in">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-white/10 text-white flex items-center justify-center">
-                    <Check className="w-4 h-4 text-white" />
+                  <div className="w-8 h-8 bg-black/10 text-black flex items-center justify-center">
+                    <Check className="w-4 h-4 text-black" />
                   </div>
                   <div>
-                    <div className="text-xs text-neutral-400 font-medium uppercase tracking-widest">
+                    <div className="text-xs text-neutral-600 font-medium uppercase tracking-widest">
                       Recommended Size
                     </div>
-                    <div className="text-sm font-semibold text-white">
+                    <div className="text-sm font-semibold text-black">
                       {calculatedSize}
                     </div>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] text-white/50">98% Fit Accuracy</span>
+                  <span className="text-[11px] text-black/55">98% Fit Accuracy</span>
                 </div>
               </div>
             )}
@@ -318,13 +318,13 @@ export function SizeGuideModal({ isOpen, onClose, category = "Formal Wear" }: Si
         )}
 
         {/* Footer WhatsApp Bespoke concierge */}
-        <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/50">
+        <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between text-xs text-black/55">
           <span>Need custom bespoke tailoring measurements?</span>
           <a
             href="https://wa.me/923700349146?text=Salaam%2C%20I%20would%20like%20to%20consult%20with%20a%20SPOGMAI%20tailor%20regarding%20custom%20measurements."
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white hover:underline font-medium"
+            className="text-black hover:underline font-medium"
           >
             WhatsApp Master Tailor (+92 370 0349146) →
           </a>

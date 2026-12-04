@@ -100,17 +100,17 @@ function ShopContent() {
     (showOnlyNew ? 1 : 0);
 
   return (
-    <div className="bg-[#050505] min-h-screen pb-24 text-white">
+    <div className="bg-white min-h-screen pb-24 text-black">
       {/* Shop Header Banner */}
-      <div className="border-b border-white/10 bg-black/40 py-12 md:py-16 relative overflow-hidden">
+      <div className="border-b border-black/10 bg-[#F5F5F5] py-12 md:py-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3">
-          <span className="text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-mono">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-neutral-600 font-mono">
             The Complete Menswear Edit
           </span>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold uppercase tracking-tight">
             {showOnlyWishlist ? "Saved In Wishlist" : selectedCategory !== "All" ? selectedCategory : "All Menswear"}
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto">
             Discover men&apos;s tracksuits, bespoke prince coats, luxury linen kurta sets, and Italian wool suiting tailored for the modern gentleman.
           </p>
         </div>
@@ -118,7 +118,7 @@ function ShopContent() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* Controls Bar: Filter, Categories Pill Bar, Sorting, Grid View */}
-        <div className="flex flex-col gap-5 pb-6 border-b border-white/10">
+        <div className="flex flex-col gap-5 pb-6 border-b border-black/10">
           {/* Top row: Category Pills */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none no-scrollbar">
             {CATEGORIES.map((cat) => (
@@ -130,8 +130,8 @@ function ShopContent() {
                 }}
                 className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition-all ${
                   selectedCategory === cat && !showOnlyWishlist
-                    ? "bg-white text-black font-semibold shadow-md"
-                    : "bg-white/5 border border-white/10 text-neutral-300 hover:text-white hover:bg-white/10"
+                    ? "bg-black text-white font-semibold shadow-md"
+                    : "bg-[#F5F5F5] border border-black/10 text-neutral-700 hover:text-black hover:bg-black/10"
                 }`}
               >
                 {cat}
@@ -145,8 +145,8 @@ function ShopContent() {
               }}
               className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition-all ${
                 showOnlyWishlist
-                  ? "bg-white text-black font-semibold"
-                  : "bg-white/5 border border-white/10 text-neutral-300 hover:text-white hover:bg-white/10"
+                  ? "bg-black text-white font-semibold"
+                  : "bg-[#F5F5F5] border border-black/10 text-neutral-700 hover:text-black hover:bg-black/10"
               }`}
             >
               Wishlist ({wishlist.length})
@@ -157,13 +157,13 @@ function ShopContent() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Search within shop */}
             <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-neutral-600 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search products or fabric..."
-                className="w-full bg-white/5 border border-white/10 rounded-full pl-9 pr-4 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white transition-colors"
+                className="w-full bg-[#F5F5F5] border border-black/10 rounded-full pl-9 pr-4 py-2 text-xs text-black placeholder-neutral-500 focus:outline-none focus:border-black transition-colors"
               />
             </div>
 
@@ -173,8 +173,8 @@ function ShopContent() {
                 onClick={() => setIsFilterDrawerOpen(!isFilterDrawerOpen)}
                 className={`px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 border transition-all ${
                   activeFiltersCount > 0
-                    ? "bg-white/15 border-white text-white"
-                    : "bg-white/5 border-white/10 text-neutral-300 hover:text-white"
+                    ? "bg-black/10 border-black text-black"
+                    : "bg-[#F5F5F5] border-black/10 text-neutral-700 hover:text-black"
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -187,23 +187,23 @@ function ShopContent() {
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
                   aria-label="Sort products by"
-                  className="appearance-none bg-white/5 border border-white/10 rounded-full px-4 py-2 pr-8 text-xs text-neutral-300 hover:text-white focus:outline-none focus:border-white cursor-pointer"
+                  className="appearance-none bg-[#F5F5F5] border border-black/10 rounded-full px-4 py-2 pr-8 text-xs text-neutral-700 hover:text-black focus:outline-none focus:border-black cursor-pointer"
                 >
-                  <option value="featured" className="bg-neutral-900 text-white">Sort: Featured</option>
-                  <option value="newest" className="bg-neutral-900 text-white">Sort: Newest</option>
-                  <option value="price-asc" className="bg-neutral-900 text-white">Price: Low to High</option>
-                  <option value="price-desc" className="bg-neutral-900 text-white">Price: High to Low</option>
-                  <option value="rating" className="bg-neutral-900 text-white">Top Rated</option>
+                  <option value="featured" className="bg-[#F5F5F5] text-black">Sort: Featured</option>
+                  <option value="newest" className="bg-[#F5F5F5] text-black">Sort: Newest</option>
+                  <option value="price-asc" className="bg-[#F5F5F5] text-black">Price: Low to High</option>
+                  <option value="price-desc" className="bg-[#F5F5F5] text-black">Price: High to Low</option>
+                  <option value="rating" className="bg-[#F5F5F5] text-black">Top Rated</option>
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="w-3.5 h-3.5 text-neutral-600 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
 
               {/* Grid Column Selector (Desktop) */}
-              <div className="hidden lg:flex items-center border border-white/10 rounded-full p-0.5 bg-white/5">
+              <div className="hidden lg:flex items-center border border-black/10 rounded-full p-0.5 bg-[#F5F5F5]">
                 <button
                   onClick={() => setGridCols(3)}
                   className={`p-1.5 rounded-full transition-colors ${
-                    gridCols === 3 ? "bg-white text-black" : "text-neutral-400 hover:text-white"
+                    gridCols === 3 ? "bg-black text-white" : "text-neutral-600 hover:text-black"
                   }`}
                   title="3 Columns"
                   aria-label="3 Columns Grid"
@@ -213,7 +213,7 @@ function ShopContent() {
                 <button
                   onClick={() => setGridCols(4)}
                   className={`p-1.5 rounded-full transition-colors ${
-                    gridCols === 4 ? "bg-white text-black" : "text-neutral-400 hover:text-white"
+                    gridCols === 4 ? "bg-black text-white" : "text-neutral-600 hover:text-black"
                   }`}
                   title="4 Columns"
                   aria-label="4 Columns Grid"
@@ -227,10 +227,10 @@ function ShopContent() {
           {/* Active Filter Tags */}
           {activeFiltersCount > 0 && (
             <div className="flex items-center gap-2 flex-wrap pt-1 text-xs">
-              <span className="text-neutral-400">Active Filters:</span>
+              <span className="text-neutral-600">Active Filters:</span>
 
               {selectedCategory !== "All" && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[11px]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/10 border border-black/20 text-black text-[11px]">
                   Category: {selectedCategory}
                   <button onClick={() => setSelectedCategory("All")} aria-label="Remove category filter">
                     <X className="w-3 h-3" />
@@ -239,7 +239,7 @@ function ShopContent() {
               )}
 
               {selectedCollection !== "All" && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[11px]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/10 border border-black/20 text-black text-[11px]">
                   Collection: {selectedCollection}
                   <button onClick={() => setSelectedCollection("All")} aria-label="Remove collection filter">
                     <X className="w-3 h-3" />
@@ -248,7 +248,7 @@ function ShopContent() {
               )}
 
               {selectedSize !== "All" && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[11px]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/10 border border-black/20 text-black text-[11px]">
                   Size: {selectedSize}
                   <button onClick={() => setSelectedSize("All")} aria-label="Remove size filter">
                     <X className="w-3 h-3" />
@@ -257,7 +257,7 @@ function ShopContent() {
               )}
 
               {searchQuery && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[11px]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/10 border border-black/20 text-black text-[11px]">
                   Query: "{searchQuery}"
                   <button onClick={() => setSearchQuery("")} aria-label="Clear search query">
                     <X className="w-3 h-3" />
@@ -267,7 +267,7 @@ function ShopContent() {
 
               <button
                 onClick={resetFilters}
-                className="text-neutral-400 hover:text-white underline text-[11px] ml-2"
+                className="text-neutral-600 hover:text-black underline text-[11px] ml-2"
               >
                 Clear all
               </button>
@@ -277,16 +277,16 @@ function ShopContent() {
 
         {/* Expandable Filter Drawer Panel */}
         {isFilterDrawerOpen && (
-          <div className="my-6 p-6 rounded-2xl bg-white/[0.03] border border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 animate-fade-in">
+          <div className="my-6 p-6 rounded-2xl bg-[#F5F5F5] border border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-6 animate-fade-in">
             {/* Filter by Collection */}
             <div className="space-y-2">
-              <label className="text-xs uppercase tracking-wider text-neutral-400 font-semibold block">
+              <label className="text-xs uppercase tracking-wider text-neutral-600 font-semibold block">
                 Collections
               </label>
               <select
                 value={selectedCollection}
                 onChange={(e) => setSelectedCollection(e.target.value)}
-                className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+                className="w-full bg-[#F5F5F5] border border-black/15 rounded-xl px-3 py-2 text-xs text-black focus:outline-none"
               >
                 <option value="All">All Collections</option>
                 {COLLECTIONS.map((c) => (
@@ -299,7 +299,7 @@ function ShopContent() {
 
             {/* Filter by Size */}
             <div className="space-y-2">
-              <label className="text-xs uppercase tracking-wider text-neutral-400 font-semibold block">
+              <label className="text-xs uppercase tracking-wider text-neutral-600 font-semibold block">
                 Size
               </label>
               <div className="flex gap-1.5 flex-wrap">
@@ -309,8 +309,8 @@ function ShopContent() {
                     onClick={() => setSelectedSize(sz)}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold ${
                       selectedSize === sz
-                        ? "bg-white text-black"
-                        : "bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10"
+                        ? "bg-black text-white"
+                        : "bg-[#F5F5F5] border border-black/10 text-neutral-700 hover:bg-black/10"
                     }`}
                   >
                     {sz}
@@ -321,7 +321,7 @@ function ShopContent() {
 
             {/* Filter by New / Special */}
             <div className="space-y-2">
-              <label className="text-xs uppercase tracking-wider text-neutral-400 font-semibold block">
+              <label className="text-xs uppercase tracking-wider text-neutral-600 font-semibold block">
                 Highlights
               </label>
               <div className="flex flex-col gap-2 text-xs">
@@ -330,7 +330,7 @@ function ShopContent() {
                     type="checkbox"
                     checked={showOnlyNew}
                     onChange={(e) => setShowOnlyNew(e.target.checked)}
-                    className="rounded bg-black border-white/20 text-white focus:ring-0"
+                    className="rounded bg-white border-black/20 text-black focus:ring-0"
                   />
                   <span>New Arrivals Only</span>
                 </label>
@@ -339,7 +339,7 @@ function ShopContent() {
                     type="checkbox"
                     checked={showOnlyWishlist}
                     onChange={(e) => setShowOnlyWishlist(e.target.checked)}
-                    className="rounded bg-black border-white/20 text-white focus:ring-0"
+                    className="rounded bg-white border-black/20 text-black focus:ring-0"
                   />
                   <span>Saved to Wishlist ({wishlist.length})</span>
                 </label>
@@ -350,20 +350,20 @@ function ShopContent() {
 
         {/* Results Count & Product Grid */}
         <div className="pt-6">
-          <div className="flex items-center justify-between text-xs text-neutral-400 mb-6">
+          <div className="flex items-center justify-between text-xs text-neutral-600 mb-6">
             <span>Showing {filteredProducts.length} handcrafted creations</span>
             <span>All prices listed in PKR (Pakistani Rupee)</span>
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="py-24 text-center space-y-4 bg-white/[0.01] border border-white/5 rounded-3xl">
-              <p className="text-xl font-serif text-white">No creations match your selected filters</p>
-              <p className="text-xs text-neutral-400 max-w-sm mx-auto">
+            <div className="py-24 text-center space-y-4 bg-[#F5F5F5] border border-black/10 rounded-3xl">
+              <p className="text-xl font-serif text-black">No creations match your selected filters</p>
+              <p className="text-xs text-neutral-600 max-w-sm mx-auto">
                 Try modifying your category, size, or search terms to explore other pieces from the atelier.
               </p>
               <button
                 onClick={resetFilters}
-                className="mt-2 px-6 py-2.5 bg-white text-black text-xs uppercase tracking-widest font-bold rounded-full hover:bg-neutral-200 transition-colors"
+                className="mt-2 px-6 py-2.5 bg-black text-white text-xs uppercase tracking-widest font-bold rounded-full hover:bg-neutral-800 transition-colors"
               >
                 Reset All Filters
               </button>
@@ -389,7 +389,7 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#050505] flex items-center justify-center text-white text-sm">
+        <div className="min-h-screen bg-white flex items-center justify-center text-black text-sm">
           Loading Atelier Collection...
         </div>
       }

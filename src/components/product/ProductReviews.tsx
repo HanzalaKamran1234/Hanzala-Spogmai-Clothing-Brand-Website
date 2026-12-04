@@ -82,25 +82,25 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
       : "5.0";
 
   return (
-    <div className="mt-16 pt-12 border-t border-white/10">
+    <div className="mt-16 pt-12 border-t border-black/10">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] uppercase tracking-widest text-neutral-400 font-medium">
+            <span className="text-[11px] uppercase tracking-widest text-neutral-600 font-medium">
               Verified Patron Critiques
             </span>
-            <span className="px-2 py-0.5 bg-white/5 border border-white/10 text-[10px] text-white/70">
+            <span className="px-2 py-0.5 bg-[#F5F5F5] border border-black/10 text-[10px] text-black/70">
               {reviews.length} Reviews
             </span>
           </div>
-          <h3 className="text-2xl font-serif text-white tracking-wide">
+          <h3 className="text-2xl font-serif text-black tracking-wide">
             Client Experience & Fit Feedback
           </h3>
         </div>
 
         <button
           onClick={() => setShowModal(true)}
-          className="px-5 py-2.5 bg-white text-black text-xs font-semibold uppercase tracking-widest hover:bg-neutral-200 transition-colors flex items-center gap-2"
+          className="px-5 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-widest hover:bg-neutral-800 transition-colors flex items-center gap-2"
         >
           <MessageSquarePlus className="w-4 h-4" />
           Review This Garment
@@ -108,38 +108,38 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
       </div>
 
       {/* Rating Snapshot Banner */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-neutral-900/50 border border-white/10 mb-8">
-        <div className="flex items-center gap-4 border-b md:border-b-0 md:border-r border-white/10 pb-4 md:pb-0 md:pr-4">
-          <div className="text-4xl font-serif text-white">{avgRating}</div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-[#F5F5F5] border border-black/10 mb-8">
+        <div className="flex items-center gap-4 border-b md:border-b-0 md:border-r border-black/10 pb-4 md:pb-0 md:pr-4">
+          <div className="text-4xl font-serif text-black">{avgRating}</div>
           <div>
-            <div className="flex text-white gap-0.5 mb-1">
+            <div className="flex text-black gap-0.5 mb-1">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
                   className={`w-4 h-4 ${
-                    i < Math.round(Number(avgRating)) ? "fill-white text-white" : "text-white/20"
+                    i < Math.round(Number(avgRating)) ? "fill-black text-black" : "text-black/25"
                   }`}
                 />
               ))}
             </div>
-            <div className="text-xs text-white/50">Based on verified purchases</div>
+            <div className="text-xs text-black/55">Based on verified purchases</div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 border-b md:border-b-0 md:border-r border-white/10 pb-4 md:pb-0 md:pr-4">
-          <ShieldCheck className="w-6 h-6 text-white flex-shrink-0" />
-          <div className="text-xs text-white/70">
-            <div className="font-semibold text-white">100% Verified Patrons</div>
+        <div className="flex items-center gap-3 border-b md:border-b-0 md:border-r border-black/10 pb-4 md:pb-0 md:pr-4">
+          <ShieldCheck className="w-6 h-6 text-black flex-shrink-0" />
+          <div className="text-xs text-black/70">
+            <div className="font-semibold text-black">100% Verified Patrons</div>
             Authentic customer reviews from verified Pakistani addresses.
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white/10 flex items-center justify-center text-white font-medium">
+          <div className="w-10 h-10 bg-black/10 flex items-center justify-center text-black font-medium">
             98%
           </div>
-          <div className="text-xs text-white/70">
-            <div className="font-semibold text-white">True to Size</div>
+          <div className="text-xs text-black/70">
+            <div className="font-semibold text-black">True to Size</div>
             98% of gentlemen report standard sizing accuracy.
           </div>
         </div>
@@ -147,13 +147,13 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
 
       {/* Review Cards List */}
       {loading ? (
-        <div className="text-center py-12 text-xs text-white/40">Loading reviews...</div>
+        <div className="text-center py-12 text-xs text-black/50">Loading reviews...</div>
       ) : reviews.length === 0 ? (
-        <div className="text-center py-12 bg-white/[0.02] border border-dashed border-white/10">
-          <p className="text-sm text-white/60 mb-2">Be the first gentleman to review this piece.</p>
+        <div className="text-center py-12 bg-[#F5F5F5] border border-dashed border-black/10">
+          <p className="text-sm text-black/60 mb-2">Be the first gentleman to review this piece.</p>
           <button
             onClick={() => setShowModal(true)}
-            className="text-xs text-white hover:underline uppercase tracking-widest"
+            className="text-xs text-black hover:underline uppercase tracking-widest"
           >
             Submit an atelier critique →
           </button>
@@ -163,40 +163,40 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="p-5 bg-neutral-900/40 border border-white/10 transition-all hover:border-white/20"
+              className="p-5 bg-[#F5F5F5] border border-black/10 transition-all hover:border-black/20"
             >
               <div className="flex items-start justify-between gap-4 mb-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-serif text-white">{rev.customerName}</span>
-                    <span className="inline-flex items-center gap-1 text-[10px] text-white/90 bg-white/10 border border-white/20 px-2 py-0.5">
-                      <ShieldCheck className="w-3 h-3 text-white" /> Verified Buyer
+                    <span className="text-sm font-serif text-black">{rev.customerName}</span>
+                    <span className="inline-flex items-center gap-1 text-[10px] text-black/90 bg-black/10 border border-black/20 px-2 py-0.5">
+                      <ShieldCheck className="w-3 h-3 text-black" /> Verified Buyer
                     </span>
                   </div>
-                  <div className="text-xs text-white/40 mt-0.5">
-                    {rev.city} • Purchased Size: <strong className="text-white/70">{rev.sizePurchased || "M"}</strong>
+                  <div className="text-xs text-black/50 mt-0.5">
+                    {rev.city} • Purchased Size: <strong className="text-black/70">{rev.sizePurchased || "M"}</strong>
                   </div>
                 </div>
 
-                <div className="flex text-white gap-0.5">
+                <div className="flex text-black gap-0.5">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
                       className={`w-3.5 h-3.5 ${
-                        i < rev.rating ? "fill-white text-white" : "text-white/20"
+                        i < rev.rating ? "fill-black text-black" : "text-black/25"
                       }`}
                     />
                   ))}
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed mb-3">
+              <p className="text-xs sm:text-sm text-neutral-700 font-light leading-relaxed mb-3">
                 "{rev.comment}"
               </p>
 
-              <div className="flex items-center justify-between text-[11px] text-white/40 pt-2 border-t border-white/5">
+              <div className="flex items-center justify-between text-[11px] text-black/50 pt-2 border-t border-black/10">
                 <span>{new Date(rev.date).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" })}</span>
-                <button className="flex items-center gap-1 hover:text-white transition-colors">
+                <button className="flex items-center gap-1 hover:text-black transition-colors">
                   <ThumbsUp className="w-3 h-3" /> Helpful ({rev.helpfulCount || 0})
                 </button>
               </div>
@@ -207,20 +207,20 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
 
       {/* Review Modal Form */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="relative w-full max-w-lg bg-[#0a0a0a] border border-white/10 shadow-2xl p-6 sm:p-8">
-            <h3 className="text-xl font-serif text-white mb-1">Share Your Atelier Experience</h3>
-            <p className="text-xs text-white/50 mb-6 truncate">{productName}</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#F5F5F5] backdrop-blur-md">
+          <div className="relative w-full max-w-lg bg-white border border-black/10 shadow-2xl p-6 sm:p-8">
+            <h3 className="text-xl font-serif text-black mb-1">Share Your Atelier Experience</h3>
+            <p className="text-xs text-black/55 mb-6 truncate">{productName}</p>
 
             {successMsg ? (
-              <div className="p-4 bg-white/10 border border-white/20 text-center text-white text-xs">
-                <Check className="w-6 h-6 mx-auto mb-2 text-white" />
+              <div className="p-4 bg-black/10 border border-black/20 text-center text-black text-xs">
+                <Check className="w-6 h-6 mx-auto mb-2 text-black" />
                 {successMsg}
               </div>
             ) : (
               <form onSubmit={handleSubmitReview} className="space-y-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-white/50 mb-1">
+                  <label className="block text-xs uppercase tracking-widest text-black/55 mb-1">
                     Rating (Stars)
                   </label>
                   <div className="flex gap-2">
@@ -229,11 +229,11 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                         key={star}
                         type="button"
                         onClick={() => setRating(star)}
-                        className="p-1 text-white focus:outline-none transition-transform hover:scale-110"
+                        className="p-1 text-black focus:outline-none transition-transform hover:scale-110"
                       >
                         <Star
                           className={`w-6 h-6 ${
-                            star <= rating ? "fill-white text-white" : "text-white/20"
+                            star <= rating ? "fill-black text-black" : "text-black/25"
                           }`}
                         />
                       </button>
@@ -243,7 +243,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs uppercase tracking-wider text-white/50 mb-1">
+                    <label className="block text-xs uppercase tracking-wider text-black/55 mb-1">
                       Your Name
                     </label>
                     <input
@@ -252,17 +252,17 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Asad Qureshi"
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white"
+                      className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-black"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs uppercase tracking-wider text-white/50 mb-1">
+                    <label className="block text-xs uppercase tracking-wider text-black/55 mb-1">
                       City
                     </label>
                     <select
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-[#111] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white"
+                      className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-black"
                     >
                       <option value="Lahore">Lahore</option>
                       <option value="Karachi">Karachi</option>
@@ -278,7 +278,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1">
                     Size Acquired
                   </label>
                   <div className="flex gap-2">
@@ -289,8 +289,8 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                         onClick={() => setSizePurchased(sz)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                           sizePurchased === sz
-                            ? "bg-white text-black border-white"
-                            : "bg-white/5 text-white/60 border-white/10 hover:border-white/30"
+                            ? "bg-black text-white border-black"
+                            : "bg-[#F5F5F5] text-black/60 border-black/10 hover:border-black/30"
                         }`}
                       >
                         {sz}
@@ -300,7 +300,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-white/50 mb-1">
+                  <label className="block text-xs uppercase tracking-wider text-black/55 mb-1">
                     Your Sartorial Critique
                   </label>
                   <textarea
@@ -309,7 +309,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Describe the fabric texture, shoulder drape, and needlework..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-xs text-white focus:outline-none focus:border-white"
+                    className="w-full bg-[#F5F5F5] border border-black/10 rounded-lg p-3 text-xs text-black focus:outline-none focus:border-black"
                   />
                 </div>
 
@@ -317,14 +317,14 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="flex-1 py-2.5 rounded-xl border border-white/10 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white/5"
+                    className="flex-1 py-2.5 rounded-xl border border-black/10 text-xs font-semibold uppercase tracking-wider text-black hover:bg-[#F5F5F5]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-1 py-2.5 rounded-xl bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-neutral-200 transition-colors shadow-lg disabled:opacity-50"
+                    className="flex-1 py-2.5 rounded-xl bg-black text-white text-xs font-semibold uppercase tracking-wider hover:bg-neutral-800 transition-colors shadow-lg disabled:opacity-50"
                   >
                     {submitting ? "Publishing..." : "Submit Review"}
                   </button>

@@ -22,24 +22,24 @@ export default function CollectionDetailPage() {
   );
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white pb-24">
+    <div className="bg-white min-h-screen text-black pb-24">
       {/* Breadcrumb */}
-      <div className="border-b border-white/10 bg-black/40 py-3.5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center text-xs text-neutral-400 gap-2">
-          <Link href="/" className="hover:text-white transition-colors">
+      <div className="border-b border-black/10 bg-[#F5F5F5] py-3.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center text-xs text-neutral-600 gap-2">
+          <Link href="/" className="hover:text-black transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-          <Link href="/collections" className="hover:text-white transition-colors">
+          <Link href="/collections" className="hover:text-black transition-colors">
             Collections
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-          <span className="text-white">{collection.title}</span>
+          <span className="text-black">{collection.title}</span>
         </div>
       </div>
 
       {/* Hero Banner for Collection */}
-      <div className="relative h-[420px] md:h-[480px] w-full overflow-hidden border-b border-white/10 flex items-center justify-center text-center">
+      <div className="relative h-[420px] md:h-[480px] w-full overflow-hidden border-b border-black/10 flex items-center justify-center text-center">
         <Image
           src={collection.image}
           alt={collection.title}
@@ -47,16 +47,16 @@ export default function CollectionDetailPage() {
           priority
           className="object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-[#050505]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-white/40" />
 
         <div className="relative z-10 max-w-3xl px-4 space-y-4">
-          <span className="text-xs uppercase tracking-[0.3em] text-neutral-300">
+          <span className="text-xs uppercase tracking-[0.3em] text-neutral-700">
             {collection.subtitle}
           </span>
-          <h1 className="text-4xl sm:text-6xl font-serif font-bold uppercase tracking-tight text-white">
+          <h1 className="text-4xl sm:text-6xl font-serif font-bold uppercase tracking-tight text-black">
             {collection.title}
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto leading-relaxed font-light">
+          <p className="text-xs sm:text-sm text-neutral-700 max-w-xl mx-auto leading-relaxed font-light">
             {collection.description}
           </p>
         </div>
@@ -64,9 +64,9 @@ export default function CollectionDetailPage() {
 
       {/* Products Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10 text-xs text-neutral-400">
+        <div className="flex items-center justify-between mb-8 pb-4 border-b border-black/10 text-xs text-neutral-600">
           <span>{collectionProducts.length} pieces in this capsule</span>
-          <Link href="/collections" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          <Link href="/collections" className="flex items-center gap-1.5 hover:text-black transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All Collections</span>
           </Link>

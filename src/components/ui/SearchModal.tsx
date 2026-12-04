@@ -37,29 +37,29 @@ export function SearchModal() {
       />
 
       {/* Modal Container */}
-      <div className="relative bg-[#0d0d0d] border border-white/15 rounded-3xl max-w-2xl w-full text-white overflow-hidden shadow-2xl z-10">
+      <div className="relative bg-white border border-black/15 rounded-3xl max-w-2xl w-full text-black overflow-hidden shadow-2xl z-10">
         {/* Search Input Bar */}
-        <div className="p-5 border-b border-white/10 flex items-center gap-3">
-          <Search className="w-5 h-5 text-white/50" />
+        <div className="p-5 border-b border-black/10 flex items-center gap-3">
+          <Search className="w-5 h-5 text-black/50" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by product, fabric, collection, or style..."
             autoFocus
-            className="flex-1 bg-transparent text-sm sm:text-base text-white placeholder-white/40 focus:outline-none"
+            className="flex-1 bg-transparent text-sm sm:text-base text-black placeholder-black/40 focus:outline-none"
           />
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="p-1 text-white/50 hover:text-white"
+              className="p-1 text-black/50 hover:text-black"
             >
               <X className="w-4 h-4" />
             </button>
           )}
           <button
             onClick={() => setIsSearchOpen(false)}
-            className="text-xs uppercase tracking-wider text-white/60 hover:text-white pl-2"
+            className="text-xs uppercase tracking-wider text-black/60 hover:text-black pl-2"
           >
             Esc
           </button>
@@ -68,7 +68,7 @@ export function SearchModal() {
         {/* Popular Tags */}
         {!query && (
           <div className="p-6 space-y-3">
-            <p className="text-[11px] uppercase tracking-widest text-white/40 font-semibold">
+            <p className="text-[11px] uppercase tracking-widest text-black/50 font-semibold">
               Popular Searches
             </p>
             <div className="flex flex-wrap gap-2">
@@ -76,9 +76,9 @@ export function SearchModal() {
                 <button
                   key={tag}
                   onClick={() => setQuery(tag)}
-                  className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-full bg-black/5 border border-black/10 text-xs text-black/80 hover:text-black hover:bg-black/10 transition-colors flex items-center gap-1.5"
                 >
-                  <Tag className="w-3 h-3 text-white/40" />
+                  <Tag className="w-3 h-3 text-black/40" />
                   <span>{tag}</span>
                 </button>
               ))}
@@ -90,7 +90,7 @@ export function SearchModal() {
         {query && (
           <div className="max-h-96 overflow-y-auto p-4 space-y-3">
             {filteredProducts.length === 0 ? (
-              <div className="text-center py-12 text-white/50 text-sm">
+              <div className="text-center py-12 text-black/50 text-sm">
                 No matching couture or luxury pieces found for "{query}".
               </div>
             ) : (
@@ -99,23 +99,23 @@ export function SearchModal() {
                   key={p.id}
                   href={`/product/${p.id}`}
                   onClick={() => setIsSearchOpen(false)}
-                  className="flex items-center gap-4 p-3 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/20 hover:bg-white/5 transition-all group"
+                  className="flex items-center gap-4 p-3 rounded-2xl bg-neutral-50 border border-black/5 hover:border-black/20 hover:bg-neutral-100 transition-all group"
                 >
-                  <div className="relative w-14 h-[70px] overflow-hidden bg-neutral-900 flex-shrink-0">
+                  <div className="relative w-14 h-[70px] overflow-hidden bg-neutral-100 flex-shrink-0">
                     <Image src={p.images[0]} alt={p.name} fill className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-[10px] uppercase tracking-wider text-white/50">
+                    <span className="text-[10px] uppercase tracking-wider text-black/50">
                       {p.collection}
                     </span>
-                    <h4 className="text-sm font-serif text-white group-hover:text-white/80 truncate">
+                    <h4 className="text-sm font-serif text-black group-hover:text-black/75 truncate">
                       {p.name}
                     </h4>
-                    <p className="text-xs font-semibold text-white/90 mt-0.5">
+                    <p className="text-xs font-semibold text-black/90 mt-0.5">
                       {formatPKR(p.price)}
                     </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-black/40 group-hover:text-black group-hover:translate-x-1 transition-all" />
                 </Link>
               ))
             )}

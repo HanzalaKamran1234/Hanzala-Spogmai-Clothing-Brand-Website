@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -38,7 +38,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#080808] text-white min-h-screen flex flex-col antialiased selection:bg-white selection:text-black">
+      <body className="bg-white text-black min-h-screen flex flex-col antialiased selection:bg-black selection:text-white">
         <CartProvider>
           <header className="sticky top-0 left-0 right-0 w-full z-50">
             <AnnouncementBar />
