@@ -1,14 +1,29 @@
-import { NextResponse } from "next/server";
-import { db } from "@/lib/db/store";
+import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import {
+  createProductInDb,
+  getCatalogProducts,
+} from "@/lib/db/supabase-store";
+import { getClientIp, logAdminAction, requireAdmin } from "@/lib/security/auth";
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const category = searchParams.get("category");
     const collection = searchParams.get("collection");
     const featured = searchParams.get("featured");
+    const includeArchived = searchParams.get("includeArchived") === "true";
 
-    let products = db.getProducts();
+    let allowArchived = false;
+    if (includeArchived) {
+      const admin = await requireAdmin(request);
+      if (!admin) {
+        return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+      }
+      allowArchived = true;
+    }
+
+    let products = await getCatalogProducts({ includeArchived: allowArchived });
 
     if (category && category !== "All") {
       products = products.filter((p) => p.category === category);
@@ -26,42 +41,70 @@ export async function GET(request: Request) {
   }
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
+    const admin = await requireAdmin(request);
+    if (!admin) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+
     const body = await request.json();
 
-    if (!body.name || !body.price || !body.category) {
+    if (!body.name || body.price === undefined || !body.category) {
       return NextResponse.json(
         { success: false, error: "Name, price, and category are required." },
         { status: 400 }
       );
     }
 
-    const newProduct = db.createProduct({
-      sku: body.sku || `SPOG-${Date.now().toString().slice(-4)}`,
-      name: body.name,
+    const price = Number(body.price);
+    if (!Number.isFinite(price) || price < 0) {
+      return NextResponse.json(
+        { success: false, error: "Price must be a valid non-negative number." },
+        { status: 400 }
+      );
+    }
+
+    const newProduct = await createProductInDb({
+      sku: body.sku,
+      slug: body.slug,
+      name: String(body.name),
       subtitle: body.subtitle || "",
-      price: Number(body.price),
+      price,
       originalPrice: body.originalPrice ? Number(body.originalPrice) : undefined,
-      category: body.category,
+      category: String(body.category),
       collection: body.collection || "New Arrivals",
       description: body.description || "",
-      details: body.details || ["Tailored with pure fabrics", "Handcrafted in Pakistan"],
-      fabric: body.fabric || "Pure Worsted Wool & Raw Silk",
-      careInstructions: body.careInstructions || ["Dry Clean Only"],
-      sizes: body.sizes || ["S", "M", "L", "XL", "Custom"],
-      colors: body.colors || [{ name: "Obsidian Black", hex: "#0a0a0a" }],
-      images: body.images?.length
-        ? body.images
-        : ["https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=1200&auto=format&fit=crop"],
+      details: Array.isArray(body.details) ? body.details : undefined,
+      fabric: body.fabric || "Casualwear Knit",
+      careInstructions: Array.isArray(body.careInstructions) ? body.careInstructions : undefined,
+      sizes: Array.isArray(body.sizes) && body.sizes.length ? body.sizes : ["S", "M", "L", "XL"],
+      colors: Array.isArray(body.colors) ? body.colors : [],
+      images: Array.isArray(body.images) ? body.images : [],
       isNewArrival: Boolean(body.isNewArrival),
       isBestSeller: Boolean(body.isBestSeller),
       isFeatured: Boolean(body.isFeatured),
-      inStock: body.stockQuantity ? Number(body.stockQuantity) > 0 : true,
-      stockQuantity: body.stockQuantity ? Number(body.stockQuantity) : 25,
-      rating: 5.0,
-      reviewsCount: 0,
+      isPublished: body.isPublished !== false,
+      isArchived: Boolean(body.isArchived),
+      inStock: body.inStock !== false,
+      stockQuantity: body.stockQuantity !== undefined ? Number(body.stockQuantity) : 0,
+      seoTitle: body.seoTitle,
+      seoDescription: body.seoDescription,
     });
+
+    await logAdminAction({
+      admin,
+      action: "PRODUCT_CREATED",
+      entityType: "product",
+      entityId: newProduct.id,
+      details: { name: newProduct.name, price: newProduct.price, category: newProduct.category },
+      ipAddress: getClientIp(request),
+    });
+
+    revalidatePath("/");
+    revalidatePath("/shop");
+    revalidatePath("/collections");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ success: true, product: newProduct }, { status: 201 });
   } catch (error: any) {

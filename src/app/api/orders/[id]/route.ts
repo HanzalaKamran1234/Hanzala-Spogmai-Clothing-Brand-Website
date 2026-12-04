@@ -1,12 +1,19 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db/store";
 import { CourierService } from "@/lib/couriers";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getClientIp, logAdminAction, requireAdmin } from "@/lib/security/auth";
 
 export async function GET(
-  request: Request,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const admin = await requireAdmin(request);
+    if (!admin) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+
     const { id } = await params;
     const order = db.getOrderById(id);
 
@@ -22,14 +29,50 @@ export async function GET(
 }
 
 export async function PATCH(
-  request: Request,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const admin = await requireAdmin(request);
+    if (!admin) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+
     const { id } = await params;
     const body = await request.json();
 
-    // 1. Handle COD Verification Status update
+    const supabase = createAdminClient();
+    if (supabase) {
+      const isUuid =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+      if (isUuid) {
+        const patch: Record<string, any> = { updated_at: new Date().toISOString() };
+        if (body.status) patch.status = body.status;
+        if (body.paymentStatus) patch.payment_status = body.paymentStatus;
+        if (body.codVerificationStatus) patch.cod_verification_status = body.codVerificationStatus;
+        if (body.internalNotes !== undefined) patch.internal_notes = body.internalNotes;
+
+        const { data: updatedRow, error } = await supabase
+          .from("orders")
+          .update(patch)
+          .eq("id", id)
+          .select("*")
+          .maybeSingle();
+
+        if (!error && updatedRow) {
+          await logAdminAction({
+            admin,
+            action: "ORDER_UPDATED",
+            entityType: "order",
+            entityId: id,
+            details: patch,
+            ipAddress: getClientIp(request),
+          });
+          return NextResponse.json({ success: true, order: updatedRow });
+        }
+      }
+    }
+
     if (body.codVerificationStatus) {
       const updated = db.updateCodVerification(id, body.codVerificationStatus);
       if (!updated) {
@@ -38,7 +81,6 @@ export async function PATCH(
       return NextResponse.json({ success: true, order: updated });
     }
 
-    // 2. Handle Courier Dispatch auto-booking if requested
     let courierInfo = body.courierInfo;
     if (body.status === "Shipped" && body.autoBookCourier) {
       const order = db.getOrderById(id);
@@ -65,12 +107,19 @@ export async function PATCH(
       }
     }
 
-    // 3. Regular Status update
     if (body.status) {
       const updated = db.updateOrderStatus(id, body.status, body.paymentStatus, courierInfo);
       if (!updated) {
         return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
       }
+      await logAdminAction({
+        admin,
+        action: "ORDER_STATUS_UPDATED",
+        entityType: "order",
+        entityId: id,
+        details: { status: body.status },
+        ipAddress: getClientIp(request),
+      });
       return NextResponse.json({ success: true, order: updated });
     }
 

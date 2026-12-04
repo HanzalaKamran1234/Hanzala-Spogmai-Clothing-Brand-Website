@@ -1,28 +1,40 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { PRODUCTS } from "@/data/products";
+import { Product } from "@/types";
 import { formatPKR } from "@/utils/format";
 import { Search, X, ArrowRight, Tag } from "lucide-react";
 
 export function SearchModal() {
   const { isSearchOpen, setIsSearchOpen } = useCart();
   const [query, setQuery] = useState("");
+  const [catalog, setCatalog] = useState<Product[]>(PRODUCTS);
+
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    fetch("/api/products")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.success && Array.isArray(d.products)) setCatalog(d.products);
+      })
+      .catch(() => {});
+  }, [isSearchOpen]);
 
   const filteredProducts = useMemo(() => {
     if (!query.trim()) return [];
     const q = query.toLowerCase();
-    return PRODUCTS.filter(
+    return catalog.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.collection.toLowerCase().includes(q) ||
         p.fabric.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [query, catalog]);
 
   if (!isSearchOpen) return null;
 

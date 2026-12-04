@@ -1,14 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db/store";
-import { AdminAuthService } from "@/lib/security/auth";
+import { requireAdmin } from "@/lib/security/auth";
 
 export async function GET(req: NextRequest) {
   try {
-    const authHeader = req.headers.get("Authorization");
-    const cookieToken = req.cookies.get("spogmai_admin_session")?.value;
-    const token = authHeader?.replace("Bearer ", "") || cookieToken;
-
-    if (!token || !AdminAuthService.verifySessionToken(token)) {
+    const admin = await requireAdmin(req);
+    if (!admin) {
       return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
     }
 

@@ -1,7 +1,10 @@
 import { MetadataRoute } from "next";
-import { PRODUCTS, COLLECTIONS } from "@/data/products";
+import { COLLECTIONS } from "@/data/products";
+import { getCatalogProducts } from "@/lib/db/supabase-store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://spogmai.store";
 
   const staticRoutes = [
@@ -13,10 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/shipping",
     "/returns",
+    "/size-guide",
     "/privacy",
     "/terms",
-    "/cart",
-    "/account",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
@@ -24,9 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
-  const productRoutes = PRODUCTS.map((product) => ({
-    url: `${baseUrl}/product/${product.id}`,
-    lastModified: new Date().toISOString(),
+  const products = await getCatalogProducts({ includeArchived: false });
+  const productRoutes = products.map((product) => ({
+    url: `${baseUrl}/product/${product.slug || product.id}`,
+    lastModified: product.updatedAt || product.createdAt || new Date().toISOString(),
     changeFrequency: "daily" as const,
     priority: 0.9,
   }));

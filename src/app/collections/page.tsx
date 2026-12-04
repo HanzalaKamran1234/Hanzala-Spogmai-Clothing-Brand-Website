@@ -1,11 +1,15 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { COLLECTIONS, PRODUCTS } from "@/data/products";
+import { COLLECTIONS } from "@/data/products";
+import { getCatalogProducts } from "@/lib/db/supabase-store";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { formatPKR } from "@/utils/format";
 
-export default function CollectionsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CollectionsPage() {
+  const products = await getCatalogProducts({ includeArchived: false });
   return (
     <div className="bg-white min-h-screen text-black pb-24">
       {/* Header */}
@@ -23,7 +27,7 @@ export default function CollectionsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
         {COLLECTIONS.map((col, index) => {
-          const colProducts = PRODUCTS.filter(
+          const colProducts = products.filter(
             (p) => p.collection === col.title || (col.slug === "new-arrivals" && p.isNewArrival)
           );
           const isReversed = index % 2 === 1;

@@ -1,23 +1,28 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound, useParams } from "next/navigation";
-import { COLLECTIONS, PRODUCTS } from "@/data/products";
+import { notFound } from "next/navigation";
+import { COLLECTIONS } from "@/data/products";
+import { getCatalogProducts } from "@/lib/db/supabase-store";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ChevronRight, ArrowLeft } from "lucide-react";
 
-export default function CollectionDetailPage() {
-  const routeParams = useParams();
-  const slug = routeParams?.slug as string;
+export const dynamic = "force-dynamic";
+
+export default async function CollectionDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const collection = COLLECTIONS.find((c) => c.slug === slug);
 
   if (!collection) {
     notFound();
   }
 
-  const collectionProducts = PRODUCTS.filter(
+  const allProducts = await getCatalogProducts({ includeArchived: false });
+  const collectionProducts = allProducts.filter(
     (p) => p.collection === collection.title || (collection.slug === "new-arrivals" && p.isNewArrival)
   );
 
@@ -29,11 +34,11 @@ export default function CollectionDetailPage() {
           <Link href="/" className="hover:text-black transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
+          <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
           <Link href="/collections" className="hover:text-black transition-colors">
             Collections
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
+          <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
           <span className="text-black">{collection.title}</span>
         </div>
       </div>

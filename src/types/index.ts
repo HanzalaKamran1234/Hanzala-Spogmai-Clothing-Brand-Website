@@ -1,29 +1,54 @@
 export interface Product {
   id: string;
+  slug?: string;
   name: string;
   subtitle: string;
   sku: string;
   price: number; // in PKR
   originalPrice?: number;
-  category: "Men's Tracksuit" | "Traditional Menswear" | "Formal Wear" | "Premium Casualwear" | "Everyday Essentials" | "Modern Classics" | "Accessories";
-  collection: "Everyday Essentials" | "Premium Casualwear" | "Formal Wear" | "Traditional Menswear" | "Modern Classics" | "New Arrivals";
+  category: string;
+  collection: string;
   description: string;
   details: string[];
   fabric: string;
   careInstructions: string[];
-  sizes: ("XS" | "S" | "M" | "L" | "XL" | "XXL" | "Custom")[];
+  sizes: ("XS" | "S" | "M" | "L" | "XL" | "XXL" | "Custom" | string)[];
   colors: { name: string; hex: string }[];
   images: string[];
   isNewArrival?: boolean;
   isBestSeller?: boolean;
   isFeatured?: boolean;
+  isArchived?: boolean;
+  isPublished?: boolean;
   inStock: boolean;
   stockQuantity: number;
   rating: number;
   reviewsCount: number;
+  seoTitle?: string;
+  seoDescription?: string;
   stylingPairings?: string[]; // IDs of products that complete the look
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface CategoryItem {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  adminUsername: string;
+  action: string;
+  entityType: string;
+  entityId?: string;
+  details?: Record<string, unknown>;
+  ipAddress?: string;
+  createdAt: string;
 }
 
 export interface ProductVariant {
@@ -187,6 +212,12 @@ export interface SiteSettings {
     majorCities: number;
     restOfPakistan: number;
   };
+  defaultMetaTitle?: string;
+  defaultMetaDescription?: string;
+  socialShareImage?: string;
+  googleVerificationCode?: string;
+  ga4MeasurementId?: string;
+  allowIndexing?: boolean;
 }
 
 export interface AdminNotification {

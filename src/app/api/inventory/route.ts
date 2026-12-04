@@ -1,9 +1,13 @@
-import { NextResponse } from "next/server";
-import { db } from "@/lib/db/store";
+import { NextRequest, NextResponse } from "next/server";
+import { getCatalogProducts, updateProductInDb } from "@/lib/db/supabase-store";
+import { getClientIp, logAdminAction, requireAdmin } from "@/lib/security/auth";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const products = db.getProducts().map((p) => ({
+    const admin = await requireAdmin(req);
+    if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+    const products = (await getCatalogProducts({ includeArchived: true })).map((p) => ({
       id: p.id,
       sku: p.sku,
       name: p.name,
@@ -20,8 +24,11 @@ export async function GET() {
   }
 }
 
-export async function PUT(request: Request) {
+export async function PUT(request: NextRequest) {
   try {
+    const admin = await requireAdmin(request);
+    if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
     const body = await request.json();
     const { productId, quantity } = body;
 
@@ -32,10 +39,21 @@ export async function PUT(request: Request) {
       );
     }
 
-    const success = db.updateStock(productId, Number(quantity));
-    if (!success) {
+    const updated = await updateProductInDb(productId, {
+      stockQuantity: Math.max(0, Number(quantity)),
+    });
+    if (!updated) {
       return NextResponse.json({ success: false, error: "Product not found." }, { status: 404 });
     }
+
+    await logAdminAction({
+      admin,
+      action: "INVENTORY_UPDATED",
+      entityType: "product",
+      entityId: updated.id,
+      details: { stockQuantity: updated.stockQuantity },
+      ipAddress: getClientIp(request),
+    });
 
     return NextResponse.json({ success: true, message: "Inventory updated successfully." });
   } catch (error: any) {
