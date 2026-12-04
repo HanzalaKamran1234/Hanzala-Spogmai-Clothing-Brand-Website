@@ -45,9 +45,9 @@ const config: Config = {
         },
       },
       animation: {
-        marquee: "marquee 28s linear infinite",
-        "marquee-ltr": "marquee-ltr 32s linear infinite",
-        "marquee-rtl": "marquee-rtl 32s linear infinite",
+        marquee: "marquee 38s linear infinite",
+        "marquee-ltr": "marquee-ltr 44s linear infinite",
+        "marquee-rtl": "marquee-rtl 44s linear infinite",
       },
     },
   },
