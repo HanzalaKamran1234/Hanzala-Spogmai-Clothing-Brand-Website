@@ -105,7 +105,7 @@ body {
 }
 
 .animate-marquee-rtl {
-  animation: marquee-rtl 44s linear infinite;
+  animation: marquee-rtl 55s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

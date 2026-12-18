@@ -186,14 +186,14 @@ export function ProductDetailClient({ product, allProducts }: { product: Product
 
               {/* Top Badges */}
               <div className="absolute top-4 left-4 flex flex-col gap-1.5 z-10">
-                {product.isNewArrival && (
-                  <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] bg-white text-black">
-                    New Arrival
+                {product.originalPrice && product.originalPrice > product.price && (
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] bg-[#D71920] text-white">
+                    Sale • -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
                   </span>
                 )}
-                {product.isBestSeller && (
-                  <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] bg-black/85 text-white border border-white/25">
-                    Signature
+                {product.isNewArrival && (
+                  <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] bg-white text-black border border-black/15">
+                    New Arrival
                   </span>
                 )}
               </div>
@@ -274,14 +274,19 @@ export function ProductDetailClient({ product, allProducts }: { product: Product
 
               {/* Price & Rating */}
               <div className="flex items-center justify-between py-4 border-y border-black/10">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-2xl sm:text-3xl font-serif font-semibold text-black tracking-wide">
+                <div className="flex items-baseline gap-3 flex-wrap">
+                  <span className={`text-2xl sm:text-3xl font-serif font-semibold tracking-wide ${product.originalPrice && product.originalPrice > product.price ? "text-[#D71920]" : "text-black"}`}>
                     {formatPKR(product.price)}
                   </span>
                   {product.originalPrice && product.originalPrice > product.price && (
-                    <span className="text-sm text-neutral-400 line-through">
-                      {formatPKR(product.originalPrice)}
-                    </span>
+                    <>
+                      <span className="text-sm text-neutral-400 line-through">
+                        {formatPKR(product.originalPrice)}
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">
+                        Save {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
+                      </span>
+                    </>
                   )}
                 </div>
 
@@ -592,7 +597,7 @@ export function ProductDetailClient({ product, allProducts }: { product: Product
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {relatedProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
